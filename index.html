@@ -5,7 +5,16 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
 <title>Rudrapriya Rajesh Choudhari</title>
-<link href="assests/images/portfolio_logo_transparent.png" rel="icon" type="image/png"/>
+<meta name="description" content="Mechanical engineering dual-degree student at IIT Bhubaneswar working on robotics, computer vision and electrohydrodynamic flow control.">
+<link rel="canonical" href="https://rudra-cdri.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rudrapriya Rajesh Choudhari">
+<meta property="og:description" content="Mechanical engineering dual-degree student at IIT Bhubaneswar working on robotics, computer vision and electrohydrodynamic flow control.">
+<meta property="og:url" content="https://rudra-cdri.github.io/">
+<meta property="og:image" content="https://rudra-cdri.github.io/assets/images/new_hero_profile.jpg">
+<meta name="twitter:card" content="summary">
+
+<link href="assets/images/portfolio_logo_transparent.png" rel="icon" type="image/png"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box;margin: 0;padding: 0;}
@@ -688,12 +697,20 @@ body:not(.dark) .pdf-footer-right { color: #bbb; }
 body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #aaa; }
 
 </style>
+<style>
+.ph-img{display:flex;align-items:center;justify-content:center;font-size:46px;color:#c97d4e;background:linear-gradient(135deg,rgba(201,125,78,.16),rgba(201,125,78,.04));}
+.mini-card-img.ph-img{font-size:38px;}
+.cert-head{font-size:18px;font-weight:700;margin:40px 0 16px;}
+.cert-text{font-size:13px;line-height:1.65;color:#777;margin:0;}
+body.dark .cert-text{color:#aaa;}
+.tl-link{color:#c97d4e;font-weight:600;}
+</style>
 </head>
 <body class="dark">
 <canvas id="interactive-grid"></canvas>
 <nav>
 <div class="nav-logo">
-<img alt="Rudra Logo" src="assests/images/portfolio_logo_transparent.png" style="height:40px;width:40px;object-fit:contain;border-radius:4px;"/>
+<img alt="Rudra Logo" src="assets/images/portfolio_logo_transparent.png" style="height:40px;width:40px;object-fit:contain;border-radius:4px;"/>
     Rudra<span>.</span>
 </div>
 <button class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
@@ -886,7 +903,7 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 </div>
 <div class="hero-img-wrap anim-trigger anim-scale-up anim-d3" style="position:relative; z-index:1;">
 <div class="geo-solid-shape" id="parallaxShape"></div>
-<div class="photo-outline-wrap"><img alt="Rudrapriya Rajesh Choudhari" class="hero-photo-geo" id="parallaxImg" src="assests/images/new_hero_profile.jpg"/></div>
+<div class="photo-outline-wrap"><img alt="Rudrapriya Rajesh Choudhari" class="hero-photo-geo" id="parallaxImg" src="assets/images/new_hero_profile.jpg"/></div>
 </div>
 </section>
 <section class="section section-alt" id="about">
@@ -895,8 +912,8 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 <div class="about-text">
 <div class="sec-eyebrow">Who I Am</div>
 <h2 class="sec-title">About Me</h2>
-<p>I am a fourth-year B.Tech + M.Tech Dual Degree student in Mechanical Engineering at IIT Bhubaneswar, specialising in System Design.</p>
-<p>My interests lie in mechanical systems, robotics, and intelligent systems, with a focus on combining engineering fundamentals with computational methods. I am currently developing expertise in robotics, machine learning, computer vision, and simulation, with the goal of working on autonomous and intelligent physical systems.</p>
+<p>I am a fourth-year B.Tech + M.Tech Dual Degree student in Mechanical Engineering at IIT Bhubaneswar, specialising in System Design (CGPA 8.53/10).</p>
+<p>I work where mechanical design meets robotics: electrohydrodynamic flow control for my thesis, and ROS 2, computer vision and multi-robot systems in my projects.</p>
 </div>
 </div>
 </div>
@@ -905,93 +922,84 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 <div class="sec-inner anim-trigger anim-fade-up">
 <div class="sec-eyebrow">Research &amp; Engineering</div>
 <h2 class="sec-title">Projects</h2>
-<p class="sec-sub">Curated selection of my engineering, robotics, and AI work.</p>
+<p class="sec-sub">Robotics, fluid systems and simulation work.</p>
 <div class="projects-stack anim-trigger anim-auto-stagger" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:24px;">
-<div class="main-proj-wrapper proj-panel anim-fade-up anim-fade-up" id="pp0">
-<div class="proj-img-wrap"><img alt="Gesture Teleoperation" class="proj-img" src="assests/images/gesture_teleop.png"/></div>
+<div class="main-proj-wrapper proj-panel anim-fade-up" id="pp0">
+<div class="proj-img-wrap"><img alt="Gesture teleoperation in Gazebo" class="proj-img" src="assets/images/gesture_teleop.png" loading="lazy"/></div>
 <div class="proj-content">
 <div class="proj-num">Robotics &amp; CV</div>
 <div class="proj-title">ROS 2 Gesture-Controlled Robotic Arm</div>
-<p class="proj-body">Real-time teleoperation of a simulated OpenManipulator-X robotic arm using hand gestures, ROS 2 Humble, and computer vision. A webcam captures hand movements, MediaPipe extracts 21 3D landmarks, a lightweight PyTorch classifier maps the pose to a gesture, and a ROS 2 control node converts that gesture into joint commands via numerical inverse kinematics.</p>
-<div class="proj-tags">
-<span class="proj-tag">Robotics</span>
-<span class="proj-tag">ROS 2</span>
-<span class="proj-tag">Computer Vision</span>
-<span class="proj-tag">Deep Learning</span>
-</div>
-<div class="proj-tools">Tools: <span>ROS 2 Humble · Gazebo · PyTorch · MediaPipe · OpenCV · Python</span></div>
+<p class="proj-body">Hand-gesture teleoperation of a simulated OpenManipulator-X using MediaPipe landmarks, a PyTorch classifier and inverse kinematics.</p>
+<div class="proj-tools">Tools: <span>ROS 2 · Gazebo · PyTorch · MediaPipe</span></div>
 <div style="margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; padding-top: 16px;">
 <a class="btn-warm" href="gesture_teleoperation.html">Project Details</a>
 </div>
 </div>
 </div>
-<div class="main-proj-wrapper proj-panel anim-fade-up anim-fade-up" id="pp1">
-<div class="proj-img-wrap"><img alt="Krishi Drone" class="proj-img" src="assests/images/krishi_drone.png"/></div>
+<div class="main-proj-wrapper proj-panel anim-fade-up" id="pp1">
+<div class="proj-img-wrap"><img alt="Ionic wind prototype" class="proj-img" src="assets/images/iwg2.png" loading="lazy"/></div>
 <div class="proj-content">
-<div class="proj-num">Robotics</div>
-<div class="proj-title">Krishi Drone UAV</div>
-<p class="proj-body">Developed as part of the e-Yantra Robotics initiative, this autonomous quadrotor is designed for precision agriculture. Using ROS 2 and Gazebo, we implemented a navigation stack for waypoint following. Real-time image feedback from an overhead camera allows the drone to localize diseased crops and selectively deploy biopesticides.</p>
-<div class="proj-tags">
-<span class="proj-tag">ROS 2</span>
-<span class="proj-tag">Gazebo</span>
-<span class="proj-tag">Python</span>
-<span class="proj-tag">YOLO</span>
-</div>
-<div class="proj-tools">Tools: <span>ROS 2 · Gazebo · Python · YOLO</span></div>
-<div style="margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; padding-top: 16px;">
-<a class="btn-warm" href="krishi_drone.html">Project Details</a>
-<a class="btn-ghost" href="https://github.com/SATHYAGITH368/krishi-drone" style="color: #c97d4e; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;" target="_blank"><i class="fa-brands fa-github"></i> View Repository</a>
-</div>
-</div>
-</div>
-<div class="main-proj-wrapper proj-panel anim-fade-up anim-fade-up" id="pp2">
-<div class="proj-img-wrap"><img alt="Robotic Arm" class="proj-img" src="assests/images/2dof_robot_arm.png"/></div>
-<div class="proj-content">
-<div class="proj-num">Kinematics</div>
-<div class="proj-title">2DOF Robotic Manipulator</div>
-<p class="proj-body">A complete kinematic mapping and trajectory planning model built in MATLAB Simulink. The project involved exporting a Simscape Multibody Rigid Body Tree, establishing Forward Kinematics for pose estimation, and utilizing the Levenberg-Marquardt solver for Inverse Kinematics. This enables the end-effector to trace accurate geometric paths with governed acceleration.</p>
-<div class="proj-tags">
-<span class="proj-tag">MATLAB</span>
-<span class="proj-tag">Simulink</span>
-<span class="proj-tag">Simscape</span>
-</div>
-<div class="proj-tools">Tools: <span>MATLAB Simulink · Simscape Multibody</span></div>
-<div style="margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; padding-top: 16px;">
-<a class="btn-warm" href="2-dof_robotiic_manipulator.html">Project Details</a>
-</div>
-</div>
-</div>
-<div class="main-proj-wrapper proj-panel anim-fade-up anim-fade-up" id="pp3">
-<div class="proj-img-wrap"><img alt="Ionic Wind" class="proj-img" src="assests/images/iwg2.png"/></div>
-<div class="proj-content">
-<div class="proj-num">Hardware &amp; Fluid Dynamics</div>
-<div class="proj-title">Ionic Wind Generator (EHD Thruster)</div>
-<p class="proj-body">This project focuses on designing a solid-state electrohydrodynamic (EHD) thruster. The goal is to generate directed airflow with no moving parts for miniaturized cooling applications and drag reduction. Working under Dr. Venugopal Arumuru, I have built and tested a prototype, mapping flow rates and iterating on electrode geometries to maximize thrust efficiency.</p>
-<div class="proj-tags">
-<span class="proj-tag">Fluid Dynamics</span>
-<span class="proj-tag">Hardware</span>
-<span class="proj-tag">Electrostatics</span>
-</div>
-<div class="proj-tools">Tools: <span>HV Electronics · Prototype Fabrication</span></div>
+<div class="proj-num">Research · Ongoing</div>
+<div class="proj-title">EHD Flow Control Device</div>
+<p class="proj-body">A DC-corona actuator for controlling a jet with no moving parts. Four electrode configurations tested; best airflow near a 30&nbsp;mm gap.</p>
+<div class="proj-tools">Tools: <span>High-voltage DC · COMSOL · Prototyping</span></div>
 <div style="margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; padding-top: 16px;">
 <a class="btn-warm" href="ionic_wind.html">Project Details</a>
 </div>
 </div>
 </div>
-<div class="main-proj-wrapper proj-panel anim-fade-up anim-fade-up" id="pp4">
-<div class="proj-img-wrap"><img alt="CFD Engine" class="proj-img" src="assests/images/piston_cfd.png"/></div>
+<div class="main-proj-wrapper proj-panel anim-fade-up" id="pp2">
+<div class="proj-img-wrap"><div class="proj-img ph-img" role="img" aria-label="Hola the Explorer"><i class="fa-solid fa-robot"></i></div></div>
+<div class="proj-content">
+<div class="proj-num">e-Yantra · Ongoing</div>
+<div class="proj-title">Hola the Explorer</div>
+<p class="proj-body">Multi-robot navigation and payload transport for the e-Yantra Robotics Competition, IIT Bombay. Qualified for Stage 2.</p>
+<div class="proj-tools">Tools: <span>Multi-robot systems</span></div>
+</div>
+</div>
+<div class="main-proj-wrapper proj-panel anim-fade-up" id="pp3">
+<div class="proj-img-wrap"><div class="proj-img ph-img" role="img" aria-label="Multi-drone swarm"><i class="fa-solid fa-circle-nodes"></i></div></div>
+<div class="proj-content">
+<div class="proj-num">Swarm Robotics</div>
+<div class="proj-title">Multi-Drone Swarm Coordination</div>
+<p class="proj-body">Synchronised formation flying with Pluto 1.2 drones, with 39 successful camera-guided hardware takeoffs and landings.</p>
+<div class="proj-tools">Tools: <span>Python · Gazebo · ArUco</span></div>
+</div>
+</div>
+<div class="main-proj-wrapper proj-panel anim-fade-up" id="pp4">
+<div class="proj-img-wrap"><img alt="Velocity contours on the piston sector mesh" class="proj-img" src="assets/images/piston_cfd.png" loading="lazy"/></div>
 <div class="proj-content">
 <div class="proj-num">Simulation</div>
-<div class="proj-title">CFD Analysis of IC Engine Piston Heads</div>
-<p class="proj-body">An analytical project conducting reactive-flow CFD simulations in ANSYS Forte to evaluate CI engine combustion. By comparing Flat-top and Circular Dish geometries, we utilized the RANS RNG k-epsilon turbulence model and CHEMKIN-Pro solver. The dish geometry demonstrated superior squish-driven air-fuel mixing, resulting in near-complete combustion.</p>
-<div class="proj-tags">
-<span class="proj-tag">Thermodynamics</span>
-<span class="proj-tag">CFD</span>
-<span class="proj-tag">Combustion</span>
-</div>
+<div class="proj-title">CFD Analysis of CI Engine Pistons</div>
+<p class="proj-body">Team study of flat-top and dish pistons in ANSYS Forte. The dish piston burned more completely, peaking near 1550&nbsp;K against 1325&nbsp;K.</p>
 <div class="proj-tools">Tools: <span>ANSYS Forte · CHEMKIN-Pro</span></div>
 <div style="margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; padding-top: 16px;">
 <a class="btn-warm" href="piston_cfd_analysis.html">Project Details</a>
+</div>
+</div>
+</div>
+<div class="main-proj-wrapper proj-panel anim-fade-up" id="pp5">
+<div class="proj-img-wrap"><img alt="2-DOF arm tracing a square" class="proj-img" src="assets/images/2dof_robot_arm.png" loading="lazy"/></div>
+<div class="proj-content">
+<div class="proj-num">Kinematics</div>
+<div class="proj-title">2-DOF Robotic Manipulator</div>
+<p class="proj-body">Forward, inverse and velocity kinematics with trapezoidal trajectory planning for a planar arm.</p>
+<div class="proj-tools">Tools: <span>MATLAB · Simulink · Simscape</span></div>
+<div style="margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; padding-top: 16px;">
+<a class="btn-warm" href="2-dof_robotic_manipulator.html">Project Details</a>
+</div>
+</div>
+</div>
+<div class="main-proj-wrapper proj-panel anim-fade-up" id="pp6">
+<div class="proj-img-wrap"><img alt="Krishi Drone system overview" class="proj-img" src="assets/images/krishi_drone.png" loading="lazy"/></div>
+<div class="proj-content">
+<div class="proj-num">Team Project</div>
+<div class="proj-title">Krishi Drone UAV</div>
+<p class="proj-body">e-Yantra quadrotor for targeted crop spraying. My part: hardware setup, testing and PID tuning.</p>
+<div class="proj-tools">Tools: <span>ROS 2 · Gazebo · Python</span></div>
+<div style="margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; padding-top: 16px;">
+<a class="btn-warm" href="krishi_drone.html">Project Details</a>
+<a class="btn-ghost" href="https://github.com/SATHYAGITH368/krishi-drone" style="color: #c97d4e; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View Repository</a>
 </div>
 </div>
 </div>
@@ -1002,9 +1010,9 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 <div class="sec-inner anim-trigger anim-fade-up">
 <div class="anim-trigger anim-fade-in" style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 48px; flex-wrap:wrap; gap:24px;">
 <div>
-<div class="sec-eyebrow">Coursework &amp; Content</div>
+<div class="sec-eyebrow">Coursework &amp; Side Work</div>
 <h2 class="sec-title" style="margin-bottom:8px;">Mini Projects</h2>
-<p class="sec-sub" style="margin-bottom:0;">Selected coursework and problem-solving initiatives.</p>
+<p class="sec-sub" style="margin-bottom:0;">Coursework and side projects.</p>
 </div>
 <div style="display:flex; gap:12px; padding-bottom:4px;">
 <button aria-label="Scroll left" class="slider-btn" onclick="const s=document.querySelector('.mini-grid'); s.scrollBy({left: -(s.querySelector('.mini-card').offsetWidth+24), behavior: 'smooth'})"><i class="fa-solid fa-arrow-left"></i></button>
@@ -1013,11 +1021,11 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 </div>
 <div class="mini-grid anim-trigger anim-auto-stagger">
 <div class="mini-card anim-fade-up">
-<img alt="IoT Weather Station" class="mini-card-img" src="assests/images/iot_dashboard.png"/>
+<img alt="IoT Weather Station" class="mini-card-img" src="assets/images/iot_dashboard.png"/>
 <div class="mini-card-body">
 <div class="mini-card-num">Internet of Things</div>
 <div class="mini-card-title">IoT Weather Station &amp; Alert System</div>
-<p style="font-size:12px;color:#888;line-height:1.65;margin: 8px 0 8px;">Simulated a complete sensor-to-cloud data pipeline using ESP32 and DHT22 in Wokwi. Configured live visualization and threshold-based email alerts via ThingSpeak.</p>
+<p style="font-size:12px;color:#888;line-height:1.65;margin: 8px 0 8px;">Simulated ESP32 sensor-to-cloud pipeline with a live ThingSpeak dashboard and email alerts.</p>
 <div class="mini-card-tools">ESP32 · C++ · ThingSpeak · Wokwi</div>
 <div style="margin-top: 16px; display: flex; gap: 8px;">
 <a class="btn-warm" href="iot_weather_station.html" style="font-size: 12px; padding: 6px 16px;">Project Details</a>
@@ -1025,11 +1033,11 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 </div>
 </div>
 <div class="mini-card anim-fade-up">
-<img alt="CAD modelling" class="mini-card-img" src="assests/images/cad_portfolio_thumb.jpg"/>
+<img alt="CAD modelling" class="mini-card-img" src="assets/images/cad_portfolio_thumb.jpg"/>
 <div class="mini-card-body">
 <div class="mini-card-num">Coursework</div>
 <div class="mini-card-title">CAD Modelling Portfolio</div>
-<p style="font-size:12px;color:#888;line-height:1.65;margin: 8px 0 8px;">Assembly and detail drawings spanning engine sub-assemblies, precision jigs, and mechanical linkages - produced with strict adherence to GD&amp;T standards and design-for-manufacture conventions.</p>
+<p style="font-size:12px;color:#888;line-height:1.65;margin: 8px 0 8px;">SolidWorks assemblies, detail drawings and interactive 3D models.</p>
 <div class="mini-card-tools">SolidWorks</div>
 <div style="margin-top: 16px; display: flex; gap: 8px;">
 <a class="btn-warm" href="cad_portfolio.html" style="font-size: 12px; padding: 6px 16px;">Project Details</a>
@@ -1037,11 +1045,11 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 </div>
 </div>
 <div class="mini-card anim-fade-up">
-<img alt="Industrial Gripper" class="mini-card-img" src="assests/images/gripper_ansys.png"/>
+<img alt="Industrial Gripper" class="mini-card-img" src="assets/images/gripper_ansys.png"/>
 <div class="mini-card-body">
 <div class="mini-card-num">Industrial Design</div>
 <div class="mini-card-title">2-Finger Industrial Gripper</div>
-<p style="font-size:12px;color:#888;line-height:1.65;margin: 8px 0 8px;">Designed a gear-driven parallel jaw gripper for 10 kg payloads. Modelled the dual parallelogram linkage in SolidWorks and validated the design with static structural FEA in ANSYS.</p>
+<p style="font-size:12px;color:#888;line-height:1.65;margin: 8px 0 8px;">Gear-driven parallel-jaw gripper for 10&nbsp;kg payloads; static FEA gave a minimum factor of safety of 3.41.</p>
 <div class="mini-card-tools">SolidWorks · ANSYS Workbench</div>
 <div style="margin-top: 16px; display: flex; gap: 8px;">
 <a class="btn-warm" href="industrial_gripper.html" style="font-size: 12px; padding: 6px 16px;">Project Details</a>
@@ -1049,15 +1057,12 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 </div>
 </div>
 <div class="mini-card anim-fade-up">
-<img alt="Physics &amp; Maths" class="mini-card-img" src="assests/images/booksolver_thumb.jpg"/>
+<div class="mini-card-img ph-img" role="img" aria-label="Retrieval-augmented query system"><i class="fa-solid fa-file-magnifying-glass"></i></div>
 <div class="mini-card-body">
-<div class="mini-card-num">Booksolver</div>
-<div class="mini-card-title">Physics &amp; Maths Expert</div>
-<p style="font-size:12px;color:#888;line-height:1.65;margin: 8px 0 8px;">Produced detailed video solutions for JEE Advanced-level physics and mathematics problems, emphasising conceptual clarity and structured problem-solving methodology.</p>
-<div class="mini-card-tools">Content Creation · EdTech</div>
-<div style="margin-top: 16px; display: flex; gap: 8px;">
-<a class="btn-warm" href="https://www.youtube.com/playlist?list=PLioTSJheQgGiX10VHZz487jypl0BGnESb" style="font-size: 12px; padding: 6px 16px;" target="_blank"><i class="fa-brands fa-youtube"></i> Playlist</a>
-</div>
+<div class="mini-card-num">Side Project · AI</div>
+<div class="mini-card-title">Industrial RAG Query System</div>
+<p style="font-size:12px;color:#888;line-height:1.65;margin: 8px 0 8px;">Question answering over technical PDFs using Sentence-Transformers, FAISS and a local Qwen2.5-1.5B model.</p>
+<div class="mini-card-tools">Python · PyTorch · FAISS · Streamlit</div>
 </div>
 </div>
 </div>
@@ -1073,30 +1078,54 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 <div class="skill-card-icon"><i class="fa-solid fa-cube"></i></div>
 <div class="skill-card-title">CAD &amp; Simulation</div>
 <span class="skill-pill">SolidWorks</span>
-<span class="skill-pill">Ansys Forte</span>
-<span class="skill-pill">Ansys CFD / Fluent</span>
-<span class="skill-pill">Ansys Mechanical</span>
-</div>
-<div class="skill-card anim-fade-up">
-<div class="skill-card-icon"><i class="fa-solid fa-terminal"></i></div>
-<div class="skill-card-title">Computing &amp; Analysis</div>
+<span class="skill-pill">ANSYS Workbench</span>
+<span class="skill-pill">ANSYS Mechanical</span>
+<span class="skill-pill">ANSYS CFD / Fluent</span>
+<span class="skill-pill">ANSYS Forte</span>
+<span class="skill-pill">COMSOL</span>
 <span class="skill-pill">MATLAB</span>
 <span class="skill-pill">Simulink</span>
-<span class="skill-pill">Python</span>
-<span class="skill-pill">NumPy / SciPy</span>
-<span class="skill-pill">Pandas</span>
-<span class="skill-pill">OpenCV</span>
-</div>
-<div class="skill-card anim-fade-up">
-<div class="skill-card-icon"><i class="fa-solid fa-flask"></i></div>
-<div class="skill-card-title">Methods &amp; Robotics</div>
+<span class="skill-pill">Simscape</span>
 <span class="skill-pill">Finite Element Analysis</span>
 <span class="skill-pill">CFD</span>
 <span class="skill-pill">Mechanism Synthesis</span>
 <span class="skill-pill">Topology Optimisation</span>
-<span class="skill-pill">Control Theory</span>
+</div>
+<div class="skill-card anim-fade-up">
+<div class="skill-card-icon"><i class="fa-solid fa-robot"></i></div>
+<div class="skill-card-title">Robotics</div>
 <span class="skill-pill">ROS 2</span>
 <span class="skill-pill">Gazebo</span>
+<span class="skill-pill">Nav2</span>
+<span class="skill-pill">Isaac Sim</span>
+<span class="skill-pill">MuJoCo</span>
+<span class="skill-pill">Inverse Kinematics</span>
+<span class="skill-pill">Path Planning</span>
+<span class="skill-pill">Control Theory</span>
+</div>
+<div class="skill-card anim-fade-up">
+<div class="skill-card-icon"><i class="fa-solid fa-terminal"></i></div>
+<div class="skill-card-title">Programming &amp; AI</div>
+<span class="skill-pill">Python</span>
+<span class="skill-pill">C++</span>
+<span class="skill-pill">PyTorch</span>
+<span class="skill-pill">OpenCV</span>
+<span class="skill-pill">MediaPipe</span>
+<span class="skill-pill">NumPy</span>
+<span class="skill-pill">Pandas</span>
+<span class="skill-pill">Git / GitHub</span>
+<span class="skill-pill">Linux</span>
+</div>
+</div>
+<h3 class="cert-head">Certifications &amp; Training</h3>
+<div class="skills-grid">
+<div class="skill-card">
+<div class="skill-card-title">ROBOAI Industrial Training Program</div>
+<p class="cert-text">My Equation · 2026. A 45-day programme in robot mathematics, mechanical CAD, electronics and IoT, machine learning, ROS 2, Gazebo and OpenCV.</p>
+</div>
+<div class="skill-card">
+<div class="skill-card-title">Web Development Training Program</div>
+<p class="cert-text">TeachNook, in association with IIT Roorkee. HTML, CSS and JavaScript.</p>
 </div>
 </div>
 </div>
@@ -1149,24 +1178,24 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 <div class="timeline-progress"></div>
 <div class="tl">
 <div class="tl-dot"></div>
-<div class="tl-date">Present</div>
+<div class="tl-date">2026 – Present</div>
 <div class="tl-role">Student Internship Coordinator</div>
-<div class="tl-org">IIT Bhubaneswar · Student Body</div>
-<p class="tl-desc">Facilitating internship processes for students — coordinating with companies, managing communications, and supporting peers through application and placement workflows.</p>
+<div class="tl-org">Career Development Cell · IIT Bhubaneswar</div>
+<p class="tl-desc">Coordinating internship outreach and the student–industry interface for the institute's Career Development Cell.</p>
 </div>
 <div class="tl">
 <div class="tl-dot empty"></div>
 <div class="tl-date">2025 – 26 · Completed</div>
 <div class="tl-role">Governor, Aaroh — Music Society</div>
 <div class="tl-org">IIT Bhubaneswar · Student Leadership</div>
-<p class="tl-desc">Managed annual budget planning, event scheduling, and repertoire selection for the institute's music society.</p>
+<p class="tl-desc">Managed annual budget planning, event scheduling, and repertoire selection for the institute's music society. Led the band team to 1st prize in the Inter-IIT 8.0 Band Competition.</p>
 </div>
 <div class="tl">
 <div class="tl-dot empty"></div>
 <div class="tl-date">June 2024 – October 2024</div>
-<div class="tl-role">Subject Matter Expert (Physics &amp; Mathematics)</div>
+<div class="tl-role">Subject Expert (Physics)</div>
 <div class="tl-org">Booksolver</div>
-<p class="tl-desc">Produced detailed video solutions for JEE Advanced-level Physics and Mathematics problems, emphasizing conceptual clarity and structured problem-solving approaches for competitive exam preparation.</p>
+<p class="tl-desc">Produced video solutions for advanced-level Physics problems, emphasising conceptual clarity and exam strategy. <a class="tl-link" href="https://www.youtube.com/playlist?list=PLioTSJheQgGiX10VHZz487jypl0BGnESb" target="_blank" rel="noopener">Watch the playlist</a></p>
 </div>
 <div class="tl">
 <div class="tl-dot empty"></div>
@@ -1215,7 +1244,7 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 </section>
 <footer>
 <p><strong>Rudrapriya Rajesh Choudhari</strong> · IIT Bhubaneswar · School of Mechanical Sciences</p>
-<p style="margin-top: 8px;">© 2025 Rudrapriya Rajesh Choudhari</p>
+<p style="margin-top: 8px;">© 2026 Rudrapriya Rajesh Choudhari</p>
 </footer>
 <div class="modal-overlay" id="projectModal" onclick="closeModalOnOutsideClick(event)">
 <div class="modal-content">
@@ -1707,7 +1736,7 @@ async function handleContactSubmit(event) {
 </div>
 <div class="t-sep"></div>
 <div class="t-cluster">
-<a class="t-btn" download="Rudrapriya_Resume.pdf" href="assests/documents/my_resume.pdf" id="pvDownloadBtn" title="Download CV"><i class="fa-solid fa-download"></i></a>
+<a class="t-btn" download="Rudrapriya_Resume.pdf" href="assets/documents/my_resume.pdf" id="pvDownloadBtn" title="Download CV"><i class="fa-solid fa-download"></i></a>
 </div>
 <div class="t-sep"></div>
 <div class="t-cluster">
@@ -1924,7 +1953,7 @@ const pv = (() => {
 
 function openResume() {
   document.getElementById('pdfOverlay').classList.add('show');
-  pv.load('assests/documents/my_resume.pdf');
+  pv.load('assets/documents/my_resume.pdf');
 }
 
 function closeOverlay(id) {

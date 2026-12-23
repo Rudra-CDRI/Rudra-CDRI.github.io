@@ -3,8 +3,17 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Ionic Wind | Rudrapriya Rajesh Choudhari</title>
-<link rel="icon" type="image/png" href="assests/images/portfolio_logo_transparent.png"/>
+<title>EHD Flow Control Device | Rudrapriya Rajesh Choudhari</title>
+<meta name="description" content="A DC-corona electrohydrodynamic flow control device: prototypes, experiments and COMSOL simulation.">
+<link rel="canonical" href="https://rudra-cdri.github.io/ionic_wind.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EHD Flow Control Device | Rudrapriya Rajesh Choudhari">
+<meta property="og:description" content="A DC-corona electrohydrodynamic flow control device: prototypes, experiments and COMSOL simulation.">
+<meta property="og:url" content="https://rudra-cdri.github.io/ionic_wind.html">
+<meta property="og:image" content="https://rudra-cdri.github.io/assets/images/new_hero_profile.jpg">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" type="image/png" href="assets/images/portfolio_logo_transparent.png"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <style>
 
@@ -503,7 +512,7 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 
 <nav>
   <div class="nav-logo">
-    <img src="assests/images/portfolio_logo_transparent.png" alt="Rudra Logo" style="height:24px;width:24px;object-fit:contain;border-radius:4px;"/>
+    <img src="assets/images/portfolio_logo_transparent.png" alt="Rudra Logo" style="height:24px;width:24px;object-fit:contain;border-radius:4px;"/>
     Rudra<span>.</span>
   </div>
   <button class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
@@ -514,93 +523,74 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 </nav>
 
 <div class="proj-header-wrap">
-  <span class="proj-eyebrow">Project 02 · Thermal / Fluid Systems</span>
-  <h1 class="proj-title">Ionic Wind Generator — EHD Thruster Prototype</h1>
-  <p class="proj-subtitle">A solid-state electrohydrodynamic thruster that produces directed airflow with no moving parts, aimed at compact cooling and flow-control applications.</p>
+  <span class="proj-eyebrow">Project 02 · Research · Ongoing</span>
+  <h1 class="proj-title">Design and Development of an EHD Flow Control Device</h1>
+  <p class="proj-subtitle">A DC-corona electrohydrodynamic actuator that pushes air with no moving parts, built towards controlling a continuous jet.</p>
 </div>
 
 <div class="proj-body">
   <div class="main-content">
     <div class="content-box">
-      <h2>Project Snapshot</h2>
-      <div class="hero-visual">
-        <div class="visual-grid">
-          <div class="visual-card">
-          <div>
-            <div class="visual-kicker">Concept</div>
-            <div class="visual-title">Corona-driven airflow</div>
-          </div>
-          <div class="visual-desc">Ionized air is accelerated between emitter and collector electrodes.</div>
-        </div>
-        <div class="visual-card">
-          <div>
-            <div class="visual-kicker">Build</div>
-            <div class="visual-title">Prototype + testing</div>
-          </div>
-          <div class="visual-desc">A working setup was assembled and airflow was measured to verify initial thrust.</div>
-        </div>
-        <div class="visual-card">
-          <div>
-            <div class="visual-kicker">Iteration</div>
-            <div class="visual-title">Geometry optimization</div>
-          </div>
-          <div class="visual-desc">Electrode spacing and geometry are being refined to improve flow rate.</div>
-        </div>
-        </div>
-      </div>
-      <div class="metric-grid">
-        <div class="metric"><div class="n">8</div><div class="l">Core tools & themes</div></div>
-        <div class="metric"><div class="n">4</div><div class="l">Structured sections</div></div>
-      </div>
+      <h2>At a Glance</h2>
+      <div class="hero-visual"><div class="visual-grid">
+<div class="visual-card"><div><div class="visual-kicker">Built</div><div class="visual-title">4 configurations</div></div><div class="visual-desc">Designed, built and tested on the bench.</div></div>
+<div class="visual-card"><div><div class="visual-kicker">Supply</div><div class="visual-title">Up to 50 kV DC</div></div><div class="visual-desc">With earthing and a safety protocol.</div></div>
+<div class="visual-card"><div><div class="visual-kicker">Finding</div><div class="visual-title">~30 mm gap</div></div><div class="visual-desc">Best airflow velocity across configurations.</div></div>
+      </div></div>
     </div>
-
     <div class="content-box">
-      <h2>1. Objective & Vision</h2>
-      <p class="content-text">For my Bachelor Thesis Project (BTP), under the guidance of Dr. Venugopal, I am working on the design and development of an Electrohydrodynamic (EHD) flow control device. The primary vision for this technology is the active flow control of small jets. By utilizing ionic wind—a solid-state airflow generation technique—boundary layers can be manipulated to alter the aerodynamic characteristics of a jet without introducing any moving mechanical parts.</p>
-      <p class="content-text">Beyond jet flow control, the project aims to further explore applications in localized, compact thermal management for high-density systems, where traditional fans fall short.</p>
+      <h2>1. Objective</h2>
+      <p class="content-text">This is my Bachelor Thesis Project, supervised by Dr. Venugopal Arumuru at IIT Bhubaneswar. The target is an annular actuator that controls a continuous jet: vectoring it, spreading it and adding swirl.</p>
     </div>
-
     <div class="content-box">
-      <h2>2. The Physics of Ionic Wind</h2>
-      <p class="content-text">Ionic wind is generated through a phenomenon known as corona discharge. When a high-voltage DC electric field is applied across an asymmetrical electrode pair—such as a sharp emitter (like a pin or sawtooth) and a blunt collector (like a mesh or plate)—the air near the emitter tip becomes ionized. This creates a dense cloud of ions.</p>
-      <p class="content-text">As these ions accelerate toward the grounded collector under the Coulomb force, they continuously collide with neutral air molecules in the 'drift region.' This momentum transfer induces a bulk fluid flow. The resulting electrohydrodynamic (EHD) force provides directed thrust, converting electrical energy directly into kinetic energy.</p>
+      <h2>2. How Ionic Wind Works</h2>
+      <p class="content-text">A high DC voltage between a sharp emitter and a blunt collector ionises the air near the emitter. The ions accelerate towards the collector and collide with neutral molecules on the way, dragging the air along. This is the electrohydrodynamic (EHD) force.</p>
     </div>
-
     <div class="content-box">
-      <h2>3. Prototype Design & Geometry</h2>
-      <p class="content-text">Electrode geometry plays a critical role in optimizing the mechanical efficiency and average velocity of the ionic wind. Configurations like sawtooth-plate and sawtooth-mesh arrays produce a highly concentrated electric field at the sharp edges, lowering the onset voltage required for corona discharge.</p>
-      <p class="content-text">In the design phase, parameters such as the number of emission teeth and the inter-electrode gap are fine-tuned to maximize the thrust-to-power ratio. Furthermore, introducing aerodynamic modifications—such as leveraging the Coanda effect with diverging walls or adding central holes in mesh electrodes to reduce pressure drop—can significantly amplify the volumetric flow rate while minimizing frictional losses.</p>
+      <h2>3. Prototypes</h2>
+      <ul class="content-list">
+        <li>Sawtooth emitter with mesh collector.</li>
+        <li>Double-plate configuration.</li>
+        <li>Axisymmetric ring.</li>
+        <li>Segmented four-emitter configuration.</li>
+      </ul>
     </div>
-
     <div class="content-box">
-      <h2>4. Flow Control & Future Scope</h2>
-      <p class="content-text">The absence of moving parts gives EHD thrusters a distinct advantage: they operate silently, possess a unitary structure, and eliminate mechanical wear. While the immediate focus is on manipulating the flow of small jets, the applications extend deeply into advanced thermofluids.</p>
-      <p class="content-text">Because ionic wind can drastically enhance convective heat transfer (with some multi-stage configurations improving heat transfer coefficients by over 30%), it is an ideal candidate for cooling miniaturized, high-frequency electronic devices where conventional mechanical fans are impractical. Future iterations will explore multi-stage parallel amplification to scale up the flow velocity for more demanding aerospace implementations.</p>
+      <h2>4. Experiments</h2>
+      <p class="content-text">I measured airflow velocity across applied voltages and electrode gaps and mapped the voltage, gap and velocity relationship, including the spark boundary. Small gaps spark early and large gaps give a weak field; the best velocity was near a 30 mm gap.</p>
+    </div>
+    <div class="content-box">
+      <h2>5. Simulation and Next Steps</h2>
+      <p class="content-text">COMSOL Multiphysics simulations, using the k-ω turbulence model with an electrical discharge model, examine whether the segmented four-emitter configuration can control a jet. That work is ongoing.</p>
     </div>
   </div>
 
   <div class="sidebar">
     <div class="sidebar-section">
       <div class="sidebar-label">Tech stack</div>
-      <span class="skill-pill">EHD Thruster</span>
       <span class="skill-pill">High Voltage DC</span>
+      <span class="skill-pill">COMSOL</span>
       <span class="skill-pill">Flow Control</span>
-      <span class="skill-pill">Aerodynamics</span>
-      <span class="skill-pill">Thermal Systems</span>
-      <span class="skill-pill">Boundary Layer</span>
       <span class="skill-pill">Electrode Design</span>
       <span class="skill-pill">Experimentation</span>
     </div>
-
     <div class="sidebar-section">
-      <div class="sidebar-label">Project Assets</div>
       <div class="side-card">
-        <h3>Literature & Deep Dive</h3>
-        <p>Explore the primary research papers driving the mathematics and structure behind this prototype.</p>
-        <div class="link-row">
-          <button onclick="openPdfModal()" class="btn-warm"><i class="fa-solid fa-book-open"></i> Literature Review</button>
-          <a href="index.html#contact" class="btn-ghost"><i class="fa-solid fa-envelope"></i> Discuss this Project</a>
-        </div>
+        <h3>Key Literature</h3>
+        <ul class="content-list">
+          <li><a href="https://ntrs.nasa.gov/citations/20100000021" target="_blank" rel="noopener" style="color:#c97d4e;">An Investigation of Ionic Wind Propulsion (NASA, 2009)</a></li>
+          <li><a href="https://doi.org/10.1007/s41745-018-0075-3" target="_blank" rel="noopener" style="color:#c97d4e;">Electrohydrodynamic Phenomena (Bandopadhyay &amp; Ghosh, 2018)</a></li>
+          <li><a href="https://doi.org/10.1016/j.icheatmasstransfer.2024.107284" target="_blank" rel="noopener" style="color:#c97d4e;">Ion-wind flow induced by a sawtooth electrode (Su et al., 2024)</a></li>
+          <li><a href="https://doi.org/10.1016/j.clet.2024.100728" target="_blank" rel="noopener" style="color:#c97d4e;">Ionic wind amplifier for energy-efficient air propulsion (Rubinetti et al., 2024)</a></li>
+          <li><a href="https://doi.org/10.1088/1361-6463/ada2a5" target="_blank" rel="noopener" style="color:#c97d4e;">Ionic wind from pin to mesh (Chung et al., 2025)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Quick links</div>
+      <div class="link-row">
+        <a href="index.html#contact" class="btn-warm"><i class="fa-solid fa-envelope"></i> Contact Me</a>
+        <a href="index.html#projects" class="btn-ghost">More Projects</a>
       </div>
     </div>
   </div>
@@ -609,82 +599,6 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 <footer>
   <p><strong>Rudrapriya Rajesh Choudhari</strong> · IIT Bhubaneswar · Mechanical Engineering</p>
 </footer>
-
-<div class="pdf-overlay" id="pdfOverlay" onclick="pdfOverlayClick(event)">
-  <div class="pdf-shell" id="pdfShell">
-
-    <div class="pdf-toolbar">
-      <div class="t-title">
-        <div class="t-icon"><i class="fa-solid fa-file-pdf"></i></div>
-        <select id="pdfSelector" class="t-zoom-select" style="max-width:100%; text-overflow:ellipsis; font-size:13px; font-weight:700;" onchange="pv.load(this.value)">
-          <option value="./assests/documents/ionic_wind/An Investigation of Ionic Wind Propulsion - NASA.pdf">An Investigation of Ionic Wind Propulsion - NASA</option>
-          <option value="./assests/documents/ionic_wind/Electrohydrodynamic Phenomena - By Aditya Bandopadhyay1 and Uddipta Ghosh2.pdf">Electrohydrodynamic Phenomena</option>
-          <option value="./assests/documents/ionic_wind/Experimental study on ion-wind flow induced by sawtooth electrode.pdf">Experimental study on ion-wind flow induced by sawtooth electrode</option>
-          <option value="./assests/documents/ionic_wind/Ionic wind amplifier for energyefficient air propulsion.pdf">Ionic wind amplifier for energyefficient air propulsion</option>
-          <option value="./assests/documents/ionic_wind/Numerical study on ionic wind from pin to mesh.pdf">Numerical study on ionic wind from pin to mesh</option>
-        </select>
-      </div>
-
-      <div class="t-sep"></div>
-
-      <div class="t-cluster">
-        <button class="t-btn" id="pvPrev" onclick="pv.prev()" title="Previous (←)"><i class="fa-solid fa-chevron-left"></i></button>
-        <div class="t-page-wrap">
-          <input class="t-page-input" type="number" id="pvInput" value="1" min="1"
-            onchange="pv.go(this.value)" onkeydown="if(event.key==='Enter')pv.go(this.value)"/>
-          <span class="t-page-of" id="pvOf">/ —</span>
-        </div>
-        <button class="t-btn" id="pvNext" onclick="pv.next()" title="Next (→)"><i class="fa-solid fa-chevron-right"></i></button>
-      </div>
-
-      <div class="t-sep"></div>
-
-      <div class="t-cluster">
-        <button class="t-btn" onclick="pv.zoomOut()" title="Zoom out (−)"><i class="fa-solid fa-minus"></i></button>
-        <select class="t-zoom-select" id="pvZoom" onchange="pv.setZoom(this.value)">
-          <option value="0.5">50%</option>
-          <option value="0.75">75%</option>
-          <option value="1" selected>100%</option>
-          <option value="1.25">125%</option>
-          <option value="1.5">150%</option>
-          <option value="2">200%</option>
-          <option value="fit">Fit</option>
-        </select>
-        <button class="t-btn" onclick="pv.zoomIn()" title="Zoom in (+)"><i class="fa-solid fa-plus"></i></button>
-      </div>
-
-      <div class="t-sep"></div>
-
-      <button class="t-btn" onclick="pv.fullscreen()" title="Fullscreen (F)" id="pvFsBtn"><i class="fa-solid fa-expand"></i></button>
-      <button class="t-close" onclick="closePdfModal()" title="Close (Esc)"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-
-    <div class="pdf-loading-strip"><div class="pdf-loading-bar" id="pvBar"></div></div>
-
-    <div class="pdf-canvas-area" id="pvArea">
-      <div class="pdf-state" id="pvState">
-        <div class="pdf-state-icon"><i class="fa-solid fa-spinner fa-spin"></i></div>
-        <h3>Loading document…</h3>
-        <p>Fetching and rendering your presentation.</p>
-      </div>
-    </div>
-
-    <div class="pdf-footer">
-      <div class="pdf-footer-left">
-        <span class="pdf-f-pill">PDF.js</span>
-        <span class="pdf-f-pill" id="pvPageBadge">Page 1</span>
-      </div>
-      <div class="pdf-footer-right">
-        <span class="pdf-kbd">←</span><span class="pdf-kbd">→</span> pages &nbsp;
-        <span class="pdf-kbd">+</span><span class="pdf-kbd">−</span> zoom &nbsp;
-        <span class="pdf-kbd">Esc</span> close
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <script>
 function toggleMenu() {
@@ -776,264 +690,7 @@ document.addEventListener('DOMContentLoaded', () => { new InteractiveGrid(); });
    CUSTOM PDF VIEWER (Multi-file Support)
 ───────────────────────────────────────────── */
 
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-const pv = (() => {
-  let _pdf = null, _total = 0, _cur = 1, _scale = 1, _fitScale = 1;
-  let _canvases = {};
-  let _currentUrl = '';
-
-  const $    = id => document.getElementById(id);
-  const area  = () => $('pvArea');
-  const state = () => $('pvState');
-  const bar   = () => $('pvBar');
-
-  function setBar(pct) { bar().style.width = pct + '%'; }
-
-  function showError(msg) {
-    const s = state();
-    s.style.display = 'flex';
-    s.querySelector('.pdf-state-icon').innerHTML =
-      '<i class="fa-solid fa-triangle-exclamation" style="color:#c94e4e"></i>';
-    s.querySelector('h3').textContent = 'Could not load PDF';
-    s.querySelector('p').textContent  = msg;
-    setBar(0);
-  }
-
-  function updateUI() {
-    $('pvInput').value = _cur;
-    $('pvInput').max   = _total;
-    $('pvOf').textContent = '/ ' + _total;
-    $('pvPrev').disabled  = _cur <= 1;
-    $('pvNext').disabled  = _cur >= _total;
-    $('pvPageBadge').textContent = `Page ${_cur} / ${_total}`;
-  }
-
-  function updateZoomUI() {
-    const pct = Math.round(_scale * 100);
-    $('pvZoom').value = [50,75,100,125,150,200].includes(pct)
-      ? String(pct / 100) : 'fit';
-  }
-
-  async function renderPage(n) {
-    const canvas = _canvases[n];
-    if (!canvas || !_pdf) return;
-    const page = await _pdf.getPage(n);
-    const vp   = page.getViewport({ scale: _scale });
-    const dpr  = window.devicePixelRatio || 1;
-    const ctx  = canvas.getContext('2d');
-    canvas.width  = vp.width  * dpr;
-    canvas.height = vp.height * dpr;
-    canvas.style.width  = vp.width  + 'px';
-    canvas.style.height = vp.height + 'px';
-    ctx.scale(dpr, dpr);
-    canvas.parentElement.style.width  = vp.width  + 'px';
-    canvas.parentElement.style.height = vp.height + 'px';
-    await page.render({ canvasContext: ctx, viewport: vp }).promise;
-  }
-
-  async function buildPages() {
-    const a = area();
-    // Safely clear old pages without destroying the state UI
-    a.querySelectorAll('.pdf-page-wrap').forEach(el => el.remove());
-    _canvases = {};
-
-    const p1 = await _pdf.getPage(1);
-    const v1 = p1.getViewport({ scale: 1 });
-    _fitScale = (a.clientWidth - 40) / v1.width;
-    if (_scale === 1) _scale = Math.min(_fitScale, 1.3);
-    updateZoomUI();
-
-    for (let i = 1; i <= _total; i++) {
-      const page = await _pdf.getPage(i);
-      const vp   = page.getViewport({ scale: _scale });
-
-      const wrap = document.createElement('div');
-      wrap.className = 'pdf-page-wrap pdf-skeleton';
-      wrap.style.width  = vp.width  + 'px';
-      wrap.style.height = vp.height + 'px';
-      wrap.dataset.page = i;
-
-      const cv = document.createElement('canvas');
-      wrap.appendChild(cv);
-      a.appendChild(wrap);
-      _canvases[i] = cv;
-
-      const obs = new IntersectionObserver(async entries => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            const pn = +e.target.dataset.page;
-            await renderPage(pn);
-            e.target.classList.remove('pdf-skeleton');
-            obs.unobserve(e.target);
-          }
-        }
-      }, { root: a, rootMargin: '180px' });
-      obs.observe(wrap);
-    }
-  }
-
-  async function reRenderAll() {
-    for (let i = 1; i <= _total; i++) {
-      const wrap = _canvases[i]?.parentElement;
-      if (wrap && !wrap.classList.contains('pdf-skeleton')) await renderPage(i);
-    }
-  }
-
-  function pvScrollTo(n) {
-    const target = area().querySelector(`[data-page="${n}"]`);
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  function trackScroll() {
-    const a = area();
-    const rect = a.getBoundingClientRect();
-    let cur = 1;
-    a.querySelectorAll('.pdf-page-wrap').forEach(w => {
-      if (w.getBoundingClientRect().top - rect.top <= rect.height / 2) cur = +w.dataset.page;
-    });
-    if (cur !== _cur) { _cur = cur; updateUI(); }
-  }
-
-  return {
-    async load(url) {
-      if (url) {
-        _currentUrl = new URL(url, window.location.href).href;
-      }
-
-      state().style.display = 'flex';
-      state().querySelector('.pdf-state-icon').innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-      state().querySelector('h3').textContent = 'Loading document…';
-      state().querySelector('p').textContent  = 'Fetching and rendering your presentation.';
-      setBar(8);
-
-      // FIX: Clean up old canvases safely
-      if (_pdf) { _pdf.destroy(); _pdf = null; }
-      area().querySelectorAll('.pdf-page-wrap').forEach(el => el.remove());
-
-      try {
-        const task = pdfjsLib.getDocument({
-          url: _currentUrl,
-          cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',
-          cMapPacked: true,
-          disableRange: false,
-          disableStream: false,
-        });
-        task.onProgress = ({ loaded, total }) => {
-          if (total) setBar(10 + Math.round(loaded / total * 75));
-        };
-        _pdf   = await task.promise;
-        _total = _pdf.numPages;
-        _cur   = 1; _scale = 1;
-        updateUI();
-
-        state().style.display = 'none';
-        setBar(90);
-        await buildPages();
-        setBar(100);
-        setTimeout(() => { bar().style.opacity = '0'; }, 600);
-
-        area().addEventListener('scroll', trackScroll, { passive: true });
-      } catch (err) {
-        console.error('PDF.js error:', err);
-        let msg = `Error: ${err.message || err.name || 'Unknown error'}`;
-        if (err.name === 'MissingPDFException' || (err.message && err.message.includes('404'))) {
-          msg = 'File not found (404). Make sure the server is running and the path is correct.';
-        } else if (err.name === 'InvalidPDFException') {
-          msg = 'The file exists but is not a valid PDF.';
-        } else if (err.message && err.message.includes('NetworkError')) {
-          msg = 'Network error — open via a local server, not file://.';
-        }
-        showError(msg);
-      }
-    },
-
-    unload() {
-      area().removeEventListener('scroll', trackScroll);
-      if (_pdf) { _pdf.destroy(); _pdf = null; }
-      
-      // FIX: Safely remove canvases
-      area().querySelectorAll('.pdf-page-wrap').forEach(el => el.remove());
-      
-      state().style.display = 'flex';
-      state().querySelector('.pdf-state-icon').innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-      state().querySelector('h3').textContent = 'Loading document…';
-      state().querySelector('p').textContent  = 'Fetching and rendering your presentation.';
-      bar().style.opacity = '1'; bar().style.width = '0%';
-      _pdf = null; _total = 0; _cur = 1; _scale = 1;
-    },
-
-    prev() { if (_cur > 1) { _cur--; updateUI(); pvScrollTo(_cur); } },
-    next() { if (_cur < _total) { _cur++; updateUI(); pvScrollTo(_cur); } },
-    go(n)  {
-      const p = Math.max(1, Math.min(_total, parseInt(n) || 1));
-      _cur = p; updateUI(); pvScrollTo(p);
-    },
-
-    async setZoom(v) {
-      _scale = v === 'fit' ? _fitScale : parseFloat(v);
-      updateZoomUI();
-      await reRenderAll();
-    },
-    async zoomIn()  {
-      const l = [.5,.75,1,1.25,1.5,2,2.5];
-      const n = l.find(x => x > _scale + .01);
-      if (n) { _scale = n; updateZoomUI(); await reRenderAll(); }
-    },
-    async zoomOut() {
-      const l = [.5,.75,1,1.25,1.5,2,2.5].reverse();
-      const n = l.find(x => x < _scale - .01);
-      if (n) { _scale = n; updateZoomUI(); await reRenderAll(); }
-    },
-
-    fullscreen() {
-      const shell = $('pdfShell');
-      if (!document.fullscreenElement) {
-        shell.requestFullscreen?.();
-        $('pvFsBtn').innerHTML = '<i class="fa-solid fa-compress"></i>';
-      } else {
-        document.exitFullscreen?.();
-        $('pvFsBtn').innerHTML = '<i class="fa-solid fa-expand"></i>';
-      }
-    }
-  };
-})();
-function openPdfModal() {
-  document.getElementById('pdfOverlay').classList.add('show');
-  const selector = document.getElementById('pdfSelector');
-  pv.load(selector.value);
-}
-
-function closePdfModal() {
-  document.getElementById('pdfOverlay').classList.remove('show');
-  setTimeout(() => pv.unload(), 350);
-}
-
-function pdfOverlayClick(e) {
-  if (e.target === document.getElementById('pdfOverlay')) closePdfModal();
-}
-
-document.addEventListener('keydown', e => {
-  if (!document.getElementById('pdfOverlay').classList.contains('show')) return;
-  if (['ArrowLeft','ArrowRight','+','=','-','f','F','Escape'].includes(e.key)) e.preventDefault();
-  switch(e.key) {
-    case 'Escape':     closePdfModal(); break;
-    case 'ArrowLeft':  pv.prev();       break;
-    case 'ArrowRight': pv.next();       break;
-    case '+': case '=': pv.zoomIn();   break;
-    case '-':            pv.zoomOut();  break;
-    case 'f': case 'F': pv.fullscreen(); break;
-  }
-});
-
-let _resizeT;
-window.addEventListener('resize', () => {
-  clearTimeout(_resizeT);
-  _resizeT = setTimeout(async () => {
-    if (document.getElementById('pdfOverlay').classList.contains('show')) await pv.setZoom('fit');
-  }, 300);
-});
 </script>
 </body>
 </html>

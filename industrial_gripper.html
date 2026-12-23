@@ -4,7 +4,16 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Industrial Gripper | Rudrapriya Rajesh Choudhari</title>
-<link rel="icon" type="image/png" href="assests/images/portfolio_logo_transparent.png"/>
+<meta name="description" content="Design and static FEA of a 2-finger parallel-jaw industrial gripper.">
+<link rel="canonical" href="https://rudra-cdri.github.io/industrial_gripper.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Industrial Gripper | Rudrapriya Rajesh Choudhari">
+<meta property="og:description" content="Design and static FEA of a 2-finger parallel-jaw industrial gripper.">
+<meta property="og:url" content="https://rudra-cdri.github.io/industrial_gripper.html">
+<meta property="og:image" content="https://rudra-cdri.github.io/assets/images/new_hero_profile.jpg">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" type="image/png" href="assets/images/portfolio_logo_transparent.png"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
 <style>
@@ -427,7 +436,7 @@ footer p{font-size:12px;color:var(--muted-2);}
 
 <nav>
   <div class="nav-logo">
-    <img src="assests/images/portfolio_logo_transparent.png" alt="Rudra Logo" style="height:24px;width:24px;object-fit:contain;border-radius:4px;"/>
+    <img src="assets/images/portfolio_logo_transparent.png" alt="Rudra Logo" style="height:24px;width:24px;object-fit:contain;border-radius:4px;"/>
     Rudra<span>.</span>
   </div>
   <button class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
@@ -456,7 +465,7 @@ footer p{font-size:12px;color:var(--muted-2);}
 
     <div class="cad-grid" id="cadGrid">
       <div class="cad-card" onclick="openMedia('ps')">
-        <img src="assests/images/gripper_ps.png" alt="Problem Statement">
+        <img src="assets/images/gripper_ps.png" alt="Problem Statement">
         <div>
           <div class="cad-title">1. Problem Statement & Scope</div>
           <div class="cad-desc">Designed a 2-finger parallel jaw industrial gripper for robotic applications capable of holding payloads between 5 kg and 10 kg. The design required fully parametric 3D modeling of the fingers, base, and actuation interface, followed by rigorous static stress validation under peak gripping loads with a target Factor of Safety (FoS) &gt; 1.5.</div>
@@ -464,7 +473,7 @@ footer p{font-size:12px;color:var(--muted-2);}
       </div>
       
       <div class="cad-card" onclick="openMedia('report', 3)">
-        <img src="assests/images/gripper_mech.png" alt="Mechanism Design">
+        <img src="assets/images/gripper_mech.png" alt="Mechanism Design">
         <div>
           <div class="cad-title">2. Mechanism & Kinematics</div>
           <div class="cad-desc">Implemented a gear-driven dual parallelogram linkage. A rotary actuator drives a primary gear meshed 1:1 with a secondary gear, resulting in symmetric contra-rotation. Integrated crank arms connect to the gripping elements via revolute pin joints. Aligner links prevent finger rotation, enforcing pure parallel Cartesian motion. Hand calculations demanded a normal clamping force of 122.6 N per finger to hold a 10 kg payload securely.</div>
@@ -472,7 +481,7 @@ footer p{font-size:12px;color:var(--muted-2);}
       </div>
       
       <div class="cad-card" onclick="openMedia('report', 10)">
-        <img src="assests/images/gripper_fea.png" alt="FEA Simulation">
+        <img src="assets/images/gripper_fea.png" alt="FEA Simulation">
         <div>
           <div class="cad-title">3. Finite Element Analysis (FEA)</div>
           <div class="cad-desc">Static structural analysis was conducted in ANSYS Workbench 2026 R1. With an adaptive mesh of 78,446 nodes, ramped actuation (61.3 N) and gripping (150 N) loads were applied. The analysis returned a peak von-Mises stress of 73.25 MPa at the linkage arm roots and a maximum tip deflection of 0.38 mm, yielding a minimum FoS of 3.41 against the 250 MPa yield strength of structural steel.</div>
@@ -734,10 +743,10 @@ function openMedia(docType, initialPage = 1) {
   
   if (docType === 'ps') {
     title.textContent = 'Problem Statement';
-    pv.load('assests/documents/Gripper_PS.pdf', 1);
+    pv.load('assets/documents/Gripper_PS.pdf', 1);
   } else {
     title.textContent = 'Project Report';
-    pv.load('assests/documents/Gripper_Report.pdf', initialPage);
+    pv.load('assets/documents/Gripper_Report.pdf', initialPage);
   }
 }
 

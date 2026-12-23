@@ -3,8 +3,17 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>CFD Analysis of IC Engine Piston Heads | Rudrapriya Rajesh Choudhari</title>
-<link rel="icon" type="image/png" href="assests/images/portfolio_logo_transparent.png"/>
+<title>CFD Analysis of CI Engine Piston Heads | Rudrapriya Rajesh Choudhari</title>
+<meta name="description" content="Reactive-flow CFD comparison of flat-top and dish piston heads in ANSYS Forte.">
+<link rel="canonical" href="https://rudra-cdri.github.io/piston_cfd_analysis.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CFD Analysis of CI Engine Piston Heads | Rudrapriya Rajesh Choudhari">
+<meta property="og:description" content="Reactive-flow CFD comparison of flat-top and dish piston heads in ANSYS Forte.">
+<meta property="og:url" content="https://rudra-cdri.github.io/piston_cfd_analysis.html">
+<meta property="og:image" content="https://rudra-cdri.github.io/assets/images/new_hero_profile.jpg">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" type="image/png" href="assets/images/portfolio_logo_transparent.png"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <style>
 /* --- CORE STYLES & CUSTOM CURSORS --- */
@@ -390,7 +399,7 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 
 <nav>
   <div class="nav-logo">
-    <img src="assests/images/portfolio_logo_transparent.png" alt="Rudra Logo" style="height:24px;width:24px;object-fit:contain;border-radius:4px;"/>
+    <img src="assets/images/portfolio_logo_transparent.png" alt="Rudra Logo" style="height:24px;width:24px;object-fit:contain;border-radius:4px;"/>
     Rudra<span>.</span>
   </div>
   <button class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
@@ -402,59 +411,55 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 
 <div class="proj-header-wrap">
   <span class="proj-eyebrow">Project 03 · Simulation</span>
-  <h1 class="proj-title">CFD Analysis of IC Engine Piston Heads</h1>
+  <h1 class="proj-title">CFD Analysis of CI Engine Piston Heads</h1>
   <p class="proj-subtitle">Reactive-flow simulations comparing Flat-top and Circular Dish combustion performance.</p>
 </div>
 
 <div class="proj-body">
-  
   <div class="main-content">
-    
     <div class="content-box">
-      <h2>1. The Problem & Objective</h2>
-      <p class="content-text">In compression-ignition (CI) engines, achieving high thermal efficiency while simultaneously lowering emissions is a major technical hurdle. Conventional flat piston designs often suffer from poor air utilization. The core objective was to evaluate how subtle changes in the piston's bowl lip or bottom curvature optimize the combustion rate without increasing thermal stress.</p>
-      <p class="content-text">The bowl shape dictates the swirl and squish motions, which are essential for breaking up the high-pressure fuel spray. Proper geometry centralizes the flame kernel, minimizing heat loss to the cylinder walls, and enhanced turbulence reduces physical delay for more complete combustion.</p>
-      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80" alt="Piston Geometries" class="proj-media"/>
+      <h2>1. Objective</h2>
+      <p class="content-text">Compare how a flat-top and a circular-dish piston affect combustion in a compression-ignition (CI) engine. Team coursework project at IIT Bhubaneswar.</p>
+      <p class="content-text">The bowl shape drives swirl and squish, which break up the fuel spray and mix it with air. A flat piston has little squish motion.</p>
     </div>
-
     <div class="content-box">
-      <h2>2. Simulation Setup & Methodology</h2>
-      <p class="content-text">The numerical framework was built using the ANSYS Forte Sector Mesh generator utilizing Topology 3. We integrated the CHEMKIN-Pro chemistry solver for precise ignition and emission kinetics, which significantly reduces simulation time compared to traditional CFD. The RANS RNG k-epsilon turbulence model was utilized, as it is optimized for high-strain flows and swirling motion in engines.</p>
-      <p class="content-text">The simulated engine featured a 10 cm bore and stroke, with a 175 cm connecting rod. Fuel injection was modeled using a centrally located solid injector with a 150-micron nozzle, injecting 30 mg of mass over a 10° crank angle starting at -15° BTDC.</p>
-      <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=900&q=80" alt="ANSYS Forte Sector Mesh" class="proj-media"/>
+      <h2>2. Simulation Setup</h2>
+      <ul class="content-list">
+        <li>ANSYS Forte with a sector mesh and the CHEMKIN-Pro chemistry solver.</li>
+        <li>RANS RNG k-ε turbulence model with isothermal walls.</li>
+        <li>100 mm bore and stroke, swirl ratio 0.3.</li>
+        <li>Injection of 30 mg through a 150 µm nozzle, starting at −15° BTDC.</li>
+      </ul>
+      <img src="assets/images/piston_cfd.png" alt="Velocity contours on the engine sector mesh in ANSYS Forte" class="proj-media" style="width:100%;border-radius:12px;"/>
+      <p class="content-text" style="font-size:13px;">Velocity contours on the sector mesh, ANSYS Forte.</p>
     </div>
-
     <div class="content-box">
-      <h2>3. Geometry Comparison & Results</h2>
-      <p class="content-text">We conducted a comparative study between a Flat-top geometry, which relies almost entirely on the intake port for swirl and lacks squish motion, and a Circular Dish-type head, which significantly enhances squish and tumble ratios. The analysis confirmed the superior thermodynamic performance of the dish geometry.</p>
-      <p class="content-text">The dish geometry generated a peak turbulence velocity of 400 cm/sec, confirming high-intensity mixing. The simulation achieved a peak pressure of 135 bar and a peak temperature of 1550 K, indicating highly efficient, well-timed heat release. Additionally, a sharp transition in O2 and CO2 mole fractions at -10° CA validated that the dish geometry promotes near-complete combustion with minimal ignition delay.</p>
-      <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=900&q=80" alt="Velocity Contours and Turbulence Graphs" class="proj-media"/>
+      <h2>3. Results</h2>
+      <p class="content-text">The dish piston reached a higher peak temperature (about 1550 K against 1325 K for the flat top), consumed more O<sub>2</sub> and formed more CO<sub>2</sub>. That indicates more complete combustion and shows that piston shape directly affects how efficiently the fuel burns.</p>
     </div>
-
     <div class="content-box">
-      <h2>4. Technical Challenges</h2>
-      <p class="content-text">The project involved a steep technical learning curve and computational limitations. Simulating complex bowl boundaries initially resulted in recurring solver errors and mesh instabilities, leading us to pivot and focus exclusively on the Flat and Dish-type heads for data reliability.</p>
-      <p class="content-text">Furthermore, the high CPU and RAM demands of the CHEMKIN chemistry solvers pushed our hardware limits, restricting the mesh density and number of iterations we could run without access to a High-Performance Computing (HPC) cluster.</p>
+      <h2>4. Challenges</h2>
+      <p class="content-text">Complex bowl boundaries caused repeated solver errors and mesh instabilities, so we narrowed the study to the flat and dish heads to keep the data reliable.</p>
+      <p class="content-text">The CHEMKIN solver was demanding on CPU and RAM, which limited mesh density and the number of runs without a high-performance computing cluster.</p>
     </div>
-
   </div>
 
   <div class="sidebar">
     <div class="sidebar-section">
-      <div class="sidebar-label">Software & Solvers</div>
+      <div class="sidebar-label">Software &amp; Solvers</div>
       <span class="skill-pill">ANSYS Forte</span>
       <span class="skill-pill">CHEMKIN-Pro</span>
-      <span class="skill-pill">RNG k-epsilon</span>
+      <span class="skill-pill">RNG k-ε</span>
       <span class="skill-pill">CFD</span>
     </div>
-
     <div class="sidebar-section">
-      <div class="sidebar-label">Project Assets</div>
-      <button onclick="openPdfModal()" class="btn-warm" style="width: 100%;"><i class="fa-solid fa-file-pdf"></i> View Presentation</button>
-      <a href="index.html#contact" class="btn-ghost" style="width: 100%;"><i class="fa-solid fa-envelope"></i> Discuss this Project</a>
+      <div class="sidebar-label">Quick links</div>
+      <div class="link-row">
+        <a href="index.html#contact" class="btn-warm"><i class="fa-solid fa-envelope"></i> Contact Me</a>
+        <a href="index.html#projects" class="btn-ghost">More Projects</a>
+      </div>
     </div>
   </div>
-
 </div>
 
 <footer>
@@ -464,84 +469,6 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 <!-- =============================================
      CUSTOM PDF VIEWER MODAL
      ============================================= -->
-<div class="pdf-overlay" id="pdfOverlay" onclick="pdfOverlayClick(event)">
-  <div class="pdf-shell" id="pdfShell">
-
-    <!-- Toolbar -->
-    <div class="pdf-toolbar">
-      <div class="t-title">
-        <div class="t-icon"><i class="fa-solid fa-file-pdf"></i></div>
-        <span class="t-name">CFD Analysis Presentation</span>
-      </div>
-
-      <div class="t-sep"></div>
-
-      <!-- Page nav -->
-      <div class="t-cluster">
-        <button class="t-btn" id="pvPrev" onclick="pv.prev()" title="Previous (←)"><i class="fa-solid fa-chevron-left"></i></button>
-        <div class="t-page-wrap">
-          <input class="t-page-input" type="number" id="pvInput" value="1" min="1"
-            onchange="pv.go(this.value)" onkeydown="if(event.key==='Enter')pv.go(this.value)"/>
-          <span class="t-page-of" id="pvOf">/ —</span>
-        </div>
-        <button class="t-btn" id="pvNext" onclick="pv.next()" title="Next (→)"><i class="fa-solid fa-chevron-right"></i></button>
-      </div>
-
-      <div class="t-sep"></div>
-
-      <!-- Zoom -->
-      <div class="t-cluster">
-        <button class="t-btn" onclick="pv.zoomOut()" title="Zoom out (−)"><i class="fa-solid fa-minus"></i></button>
-        <select class="t-zoom-select" id="pvZoom" onchange="pv.setZoom(this.value)">
-          <option value="0.5">50%</option>
-          <option value="0.75">75%</option>
-          <option value="1" selected>100%</option>
-          <option value="1.25">125%</option>
-          <option value="1.5">150%</option>
-          <option value="2">200%</option>
-          <option value="fit">Fit</option>
-        </select>
-        <button class="t-btn" onclick="pv.zoomIn()" title="Zoom in (+)"><i class="fa-solid fa-plus"></i></button>
-      </div>
-
-      <div class="t-sep"></div>
-
-      <button class="t-btn" onclick="pv.fullscreen()" title="Fullscreen (F)" id="pvFsBtn"><i class="fa-solid fa-expand"></i></button>
-      <button class="t-close" onclick="closePdfModal()" title="Close (Esc)"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-
-    <!-- Loading bar -->
-    <div class="pdf-loading-strip"><div class="pdf-loading-bar" id="pvBar"></div></div>
-
-    <!-- Canvas area -->
-    <div class="pdf-canvas-area" id="pvArea">
-      <div class="pdf-state" id="pvState">
-        <div class="pdf-state-icon"><i class="fa-solid fa-spinner fa-spin"></i></div>
-        <h3>Loading document…</h3>
-        <p>Fetching and rendering your presentation.</p>
-      </div>
-    </div>
-
-    <!-- Footer -->
-    <div class="pdf-footer">
-      <div class="pdf-footer-left">
-        <span class="pdf-f-pill">PDF.js</span>
-        <span class="pdf-f-pill" id="pvPageBadge">Page 1</span>
-      </div>
-      <div class="pdf-footer-right">
-        <span class="pdf-kbd">←</span><span class="pdf-kbd">→</span> pages &nbsp;
-        <span class="pdf-kbd">+</span><span class="pdf-kbd">−</span> zoom &nbsp;
-        <span class="pdf-kbd">Esc</span> close
-      </div>
-    </div>
-
-  </div>
-</div>
-
-
-<!-- PDF.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
 <script>
 /* ─────────────────────────────────────────────
    ORIGINAL SITE FUNCTIONS — untouched
@@ -638,265 +565,8 @@ document.addEventListener('DOMContentLoaded', () => { new InteractiveGrid(); });
 ───────────────────────────────────────────── */
 
 // Worker must be same version as pdf.min.js
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-// Build an absolute URL so PDF.js never misresolves the path
-const PDF_SRC = new URL(
-  './assests/documents/piston_cfd_analysis/piston_cfd_analysis.pdf',
-  window.location.href
-).href;
 
-const pv = (() => {
-  let _pdf = null, _total = 0, _cur = 1, _scale = 1, _fitScale = 1;
-  let _canvases = {};
-
-  const $    = id => document.getElementById(id);
-  const area  = () => $('pvArea');
-  const state = () => $('pvState');
-  const bar   = () => $('pvBar');
-
-  function setBar(pct) { bar().style.width = pct + '%'; }
-
-  function showError(msg) {
-    const s = state();
-    s.style.display = 'flex';
-    s.querySelector('.pdf-state-icon').innerHTML =
-      '<i class="fa-solid fa-triangle-exclamation" style="color:#c94e4e"></i>';
-    s.querySelector('h3').textContent = 'Could not load PDF';
-    s.querySelector('p').textContent  = msg;
-    setBar(0);
-  }
-
-  function updateUI() {
-    $('pvInput').value = _cur;
-    $('pvInput').max   = _total;
-    $('pvOf').textContent = '/ ' + _total;
-    $('pvPrev').disabled  = _cur <= 1;
-    $('pvNext').disabled  = _cur >= _total;
-    $('pvPageBadge').textContent = `Page ${_cur} / ${_total}`;
-  }
-
-  function updateZoomUI() {
-    const pct = Math.round(_scale * 100);
-    $('pvZoom').value = [50,75,100,125,150,200].includes(pct)
-      ? String(pct / 100) : 'fit';
-  }
-
-  async function renderPage(n) {
-    const canvas = _canvases[n];
-    if (!canvas || !_pdf) return;
-    const page = await _pdf.getPage(n);
-    const vp   = page.getViewport({ scale: _scale });
-    const dpr  = window.devicePixelRatio || 1;
-    const ctx  = canvas.getContext('2d');
-    canvas.width  = vp.width  * dpr;
-    canvas.height = vp.height * dpr;
-    canvas.style.width  = vp.width  + 'px';
-    canvas.style.height = vp.height + 'px';
-    ctx.scale(dpr, dpr);
-    canvas.parentElement.style.width  = vp.width  + 'px';
-    canvas.parentElement.style.height = vp.height + 'px';
-    await page.render({ canvasContext: ctx, viewport: vp }).promise;
-  }
-
-  async function buildPages() {
-    const a = area();
-    a.innerHTML = '';
-    _canvases = {};
-
-    const p1 = await _pdf.getPage(1);
-    const v1 = p1.getViewport({ scale: 1 });
-    _fitScale = (a.clientWidth - 40) / v1.width;
-    if (_scale === 1) _scale = Math.min(_fitScale, 1.3);
-    updateZoomUI();
-
-    for (let i = 1; i <= _total; i++) {
-      const page = await _pdf.getPage(i);
-      const vp   = page.getViewport({ scale: _scale });
-
-      const wrap = document.createElement('div');
-      wrap.className = 'pdf-page-wrap pdf-skeleton';
-      wrap.style.width  = vp.width  + 'px';
-      wrap.style.height = vp.height + 'px';
-      wrap.dataset.page = i;
-
-      const cv = document.createElement('canvas');
-      wrap.appendChild(cv);
-      a.appendChild(wrap);
-      _canvases[i] = cv;
-
-      const obs = new IntersectionObserver(async entries => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            const pn = +e.target.dataset.page;
-            await renderPage(pn);
-            e.target.classList.remove('pdf-skeleton');
-            obs.unobserve(e.target);
-          }
-        }
-      }, { root: a, rootMargin: '180px' });
-      obs.observe(wrap);
-    }
-  }
-
-  async function reRenderAll() {
-    for (let i = 1; i <= _total; i++) {
-      const wrap = _canvases[i]?.parentElement;
-      if (wrap && !wrap.classList.contains('pdf-skeleton')) await renderPage(i);
-    }
-  }
-
-  // Named pvScrollTo to avoid collision with window.scrollTo
-  function pvScrollTo(n) {
-    const target = area().querySelector(`[data-page="${n}"]`);
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  function trackScroll() {
-    const a = area();
-    const rect = a.getBoundingClientRect();
-    let cur = 1;
-    a.querySelectorAll('.pdf-page-wrap').forEach(w => {
-      if (w.getBoundingClientRect().top - rect.top <= rect.height / 2) cur = +w.dataset.page;
-    });
-    if (cur !== _cur) { _cur = cur; updateUI(); }
-  }
-
-  return {
-    async load() {
-      state().style.display = 'flex';
-      // reset state icon in case of re-open after error
-      state().querySelector('.pdf-state-icon').innerHTML =
-        '<i class="fa-solid fa-spinner fa-spin"></i>';
-      state().querySelector('h3').textContent = 'Loading document…';
-      state().querySelector('p').textContent  = 'Fetching and rendering your presentation.';
-      setBar(8);
-
-      try {
-        const task = pdfjsLib.getDocument({
-          url: PDF_SRC,
-          cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',
-          cMapPacked: true,
-          disableRange: false,
-          disableStream: false,
-        });
-        task.onProgress = ({ loaded, total }) => {
-          if (total) setBar(10 + Math.round(loaded / total * 75));
-        };
-        _pdf   = await task.promise;
-        _total = _pdf.numPages;
-        _cur   = 1; _scale = 1;
-        updateUI();
-
-        state().style.display = 'none';
-        setBar(90);
-        await buildPages();
-        setBar(100);
-        setTimeout(() => { bar().style.opacity = '0'; }, 600);
-
-        area().addEventListener('scroll', trackScroll, { passive: true });
-      } catch (err) {
-        console.error('PDF.js error:', err);
-        // Give a specific message based on error type
-        let msg = `Error: ${err.message || err.name || 'Unknown error'}`;
-        if (err.name === 'MissingPDFException' || (err.message && err.message.includes('404'))) {
-          msg = 'File not found (404). Make sure the server is running and the path is correct.';
-        } else if (err.name === 'InvalidPDFException') {
-          msg = 'The file exists but is not a valid PDF.';
-        } else if (err.message && err.message.includes('NetworkError')) {
-          msg = 'Network error — open via a local server (e.g. VS Code Live Server), not file://.';
-        }
-        showError(msg);
-      }
-    },
-
-    unload() {
-      area().removeEventListener('scroll', trackScroll);
-      if (_pdf) { _pdf.destroy(); _pdf = null; }
-      area().innerHTML = '';
-      area().appendChild(state());
-      state().style.display = 'flex';
-      state().querySelector('.pdf-state-icon').innerHTML =
-        '<i class="fa-solid fa-spinner fa-spin"></i>';
-      state().querySelector('h3').textContent = 'Loading document…';
-      state().querySelector('p').textContent  = 'Fetching and rendering your presentation.';
-      bar().style.opacity = '1'; bar().style.width = '0%';
-      _pdf = null; _total = 0; _cur = 1; _scale = 1;
-    },
-
-    prev() { if (_cur > 1) { _cur--; updateUI(); pvScrollTo(_cur); } },
-    next() { if (_cur < _total) { _cur++; updateUI(); pvScrollTo(_cur); } },
-    go(n)  {
-      const p = Math.max(1, Math.min(_total, parseInt(n) || 1));
-      _cur = p; updateUI(); pvScrollTo(p);
-    },
-
-    async setZoom(v) {
-      _scale = v === 'fit' ? _fitScale : parseFloat(v);
-      updateZoomUI();
-      await reRenderAll();
-    },
-    async zoomIn()  {
-      const l = [.5,.75,1,1.25,1.5,2,2.5];
-      const n = l.find(x => x > _scale + .01);
-      if (n) { _scale = n; updateZoomUI(); await reRenderAll(); }
-    },
-    async zoomOut() {
-      const l = [.5,.75,1,1.25,1.5,2,2.5].reverse();
-      const n = l.find(x => x < _scale - .01);
-      if (n) { _scale = n; updateZoomUI(); await reRenderAll(); }
-    },
-
-    fullscreen() {
-      const shell = $('pdfShell');
-      if (!document.fullscreenElement) {
-        shell.requestFullscreen?.();
-        $('pvFsBtn').innerHTML = '<i class="fa-solid fa-compress"></i>';
-      } else {
-        document.exitFullscreen?.();
-        $('pvFsBtn').innerHTML = '<i class="fa-solid fa-expand"></i>';
-      }
-    }
-  };
-})();
-
-function openPdfModal() {
-  document.getElementById('pdfOverlay').classList.add('show');
-  pv.load();
-}
-
-function closePdfModal() {
-  document.getElementById('pdfOverlay').classList.remove('show');
-  setTimeout(() => pv.unload(), 350);
-}
-
-function pdfOverlayClick(e) {
-  if (e.target === document.getElementById('pdfOverlay')) closePdfModal();
-}
-
-// keyboard shortcuts
-document.addEventListener('keydown', e => {
-  if (!document.getElementById('pdfOverlay').classList.contains('show')) return;
-  if (['ArrowLeft','ArrowRight','+','=','-','f','F','Escape'].includes(e.key)) e.preventDefault();
-  switch(e.key) {
-    case 'Escape':     closePdfModal(); break;
-    case 'ArrowLeft':  pv.prev();       break;
-    case 'ArrowRight': pv.next();       break;
-    case '+': case '=': pv.zoomIn();   break;
-    case '-':            pv.zoomOut();  break;
-    case 'f': case 'F': pv.fullscreen(); break;
-  }
-});
-
-// re-render on resize
-let _resizeT;
-window.addEventListener('resize', () => {
-  clearTimeout(_resizeT);
-  _resizeT = setTimeout(async () => {
-    if (document.getElementById('pdfOverlay').classList.contains('show')) await pv.setZoom('fit');
-  }, 300);
-});
 </script>
 </body>
 </html>

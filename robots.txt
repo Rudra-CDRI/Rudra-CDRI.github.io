@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rudra-cdri.github.io/sitemap.xml

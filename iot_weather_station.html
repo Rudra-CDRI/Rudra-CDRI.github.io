@@ -4,10 +4,18 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>IoT Weather Station | Rudrapriya Rajesh Choudhari</title>
-<link rel="icon" type="image/png" href="assests/images/portfolio_logo_transparent.png"/>
+<meta name="description" content="Simulated ESP32 weather station with a ThingSpeak dashboard and email alerts.">
+<link rel="canonical" href="https://rudra-cdri.github.io/iot_weather_station.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IoT Weather Station | Rudrapriya Rajesh Choudhari">
+<meta property="og:description" content="Simulated ESP32 weather station with a ThingSpeak dashboard and email alerts.">
+<meta property="og:url" content="https://rudra-cdri.github.io/iot_weather_station.html">
+<meta property="og:image" content="https://rudra-cdri.github.io/assets/images/new_hero_profile.jpg">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" type="image/png" href="assets/images/portfolio_logo_transparent.png"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <!-- MathJax for rendering gorgeous equations -->
-<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <style>
 
@@ -255,7 +263,7 @@ footer{
 
 <nav>
   <div class="nav-logo">
-    <img src="assests/images/portfolio_logo_transparent.png" alt="Rudra Logo"/>
+    <img src="assets/images/portfolio_logo_transparent.png" alt="Rudra Logo"/>
     Rudra<span>.</span>
   </div>
   <button class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
@@ -310,7 +318,7 @@ footer{
     <div class="content-box">
       <h2>1. System Architecture</h2>
       <p class="content-text">The architecture follows a standard three-tier IoT topology, engineered to function robustly in a simulated environment before physical deployment.</p>
-      <img src="assests/images/iot/architecture.png" style="width:100%; border-radius:12px; margin:20px 0; border:1px solid var(--card-border);" alt="Architecture Diagram">
+      <img src="assets/images/iot/architecture.svg" style="width:100%; border-radius:12px; margin:20px 0; border:1px solid var(--card-border);" alt="Architecture Diagram">
       <ul class="content-list">
         <li><strong>Sensor Node:</strong> A virtual ESP32 interfaces with a DHT22 sensor via a 1-wire protocol on GPIO 15. The firmware is written in C++ (Arduino Core) and utilizes the <code>DHT sensor library</code> for data extraction.</li>
         <li><strong>Connectivity:</strong> The ESP32 connects to the "Wokwi-GUEST" virtual access point. It utilizes the <code>WiFiClient</code> and <code>HTTPClient</code> libraries to construct POST requests.</li>
@@ -321,16 +329,16 @@ footer{
     <div class="content-box">
       <h2>2. Hardware Simulation (Wokwi)</h2>
       <p class="content-text">By utilizing Wokwi, the exact C++ firmware that would run on physical silicon is compiled and executed in the browser. This allows for rigorous testing of the logic loop, Wi-Fi reconnection handling, and API integration without the friction of physical wiring or hardware failure.</p>
-      <img src="assests/images/iot/circuit.png" style="width:100%; border-radius:12px; margin:20px 0; border:1px solid var(--card-border);" alt="Wokwi Circuit">
+      <img src="assets/images/iot/circuit.png" style="width:100%; border-radius:12px; margin:20px 0; border:1px solid var(--card-border);" alt="Wokwi Circuit">
     </div>
 
     <div class="content-box">
       <h2>3. Cloud Visualization & Alerting</h2>
       <p class="content-text">The ThingSpeak platform serves as the central data hub. Two distinct workflows were established:</p>
       <p class="content-text"><strong>Live Dashboard:</strong> Incoming data streams are visualized using native gauges and line charts, providing an immediate overview of environmental trends.</p>
-      <img src="assests/images/iot/dashboard.png" style="width:100%; border-radius:12px; margin:20px 0; border:1px solid var(--card-border);" alt="ThingSpeak Dashboard">
+      <img src="assets/images/iot/dashboard.png" style="width:100%; border-radius:12px; margin:20px 0; border:1px solid var(--card-border);" alt="ThingSpeak Dashboard">
       <p class="content-text"><strong>Automated Email Alerts:</strong> A ThingSpeak <em>React</em> is configured to evaluate incoming data points against predefined safety thresholds (Temperature &gt; 35&deg;C, or Humidity &gt; 80%). If a threshold is breached, a <em>ThingHTTP</em> action is triggered to dispatch an urgent email alert to the system administrator.</p>
-      <img src="assests/images/iot/email.png" style="width:100%; border-radius:12px; margin:20px 0; border:1px solid var(--card-border);" alt="Email Alert">
+      <img src="assets/images/iot/email.png" style="width:100%; border-radius:12px; margin:20px 0; border:1px solid var(--card-border);" alt="Email Alert">
     </div>
     
     <div class="content-box">
@@ -365,115 +373,8 @@ footer{
     <div class="sidebar-section">
       <div class="sidebar-label">Project Assets</div>
       <div class="link-row">
-        <a href="assests/documents/iot_report.pdf" target="_blank" class="btn-warm"><i class="fa-solid fa-file-pdf"></i> View Project Report</a>
+        <a href="assets/documents/iot_report.pdf" target="_blank" class="btn-warm"><i class="fa-solid fa-file-pdf"></i> View Project Report</a>
         <a href="https://github.com/Rudra-CDRI/esp32-iot-weather-station" target="_blank" class="btn-ghost"><i class="fa-brands fa-github"></i> View Repository</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-    </div>
-
-    <div class="content-box">
-      <h2>1. System Architecture</h2>
-      <p class="content-text">The teleoperation system is modular, dividing computer vision processes from ROS 2 robot controls. The computer vision pipeline runs in an isolated Python environment to manage ML dependencies, communicating with the ROS 2 workspace via a custom message interface.</p>
-      <pre>
-┌─────────────────────┐       /gesture_commands        ┌────────────────────────┐
-│   hand_tracker.py   │ ──────── CVOutput ──────────▶  │   robot_controller.py  │
-│                     │          (ROS 2)               │                        │
-│  Webcam capture     │                                │  Subscribe CVOutput    │
-│  MediaPipe detect   │                                │  Compute IK (ikpy)     │
-│  PyTorch classify   │                                │  Publish JointTraj     │
-│  Publish CVOutput   │                                │  Gripper action client │
-└─────────────────────┘                                └───────────┬────────────┘
-                                                                   │
-                                                      /arm_controller/joint_trajectory
-                                                      /gripper_controller/gripper_cmd
-                                                                   │
-                                                                   ▼
-                                                        ┌──────────────────┐
-                                                        │   Gazebo + RViz  │
-                                                        │  OpenManipulator │
-                                                        └──────────────────┘
-      </pre>
-      <p class="content-text">The hand tracker node publishes a custom <code>gesture_teleoperation_interfaces/CVOutput</code> message, containing hand tracking enable states, index fingertip coordinate offsets, and classified gesture labels.</p>
-    </div>
-
-    <div class="content-box">
-      <h2>2. Hand Landmark Preprocessing & Classification</h2>
-      <p class="content-text">The webcam captures a raw frame, and MediaPipe locates the coordinates of 21 hand landmarks. To make gesture classification invariant to camera distance and position, raw coordinate landmarks \(\mathbf{l}_i\) undergo normalization before classification:</p>
-      <p class="content-text"><strong>Wrist Normalization:</strong> Translates the hand coordinates relative to the wrist (landmark 0) to make them translation-invariant:</p>
-      \[\mathbf{l}_i' = \mathbf{l}_i - \mathbf{l}_0, \quad i = 0, 1, \ldots, 20\]
-      
-      <p class="content-text"><strong>Scale Normalization:</strong> Scales the landmarks by dividing by the maximum absolute coordinate value, establishing scale invariance:</p>
-      \[\mathbf{l}_i'' = \frac{\mathbf{l}_i'}{\max_j |\mathbf{l}_j'|}\]
-
-      <p class="content-text">A fitted <code>StandardScaler</code> normalizes the 63-dimensional vector (21 coordinates \(\times\) 3 dimensions) to zero-mean and unit-variance. This vector is passed to a 4-layer fully connected Neural Network (MLP) trained in PyTorch:</p>
-      \[63 \xrightarrow{\text{Linear}} 128 \xrightarrow{\text{ReLU + Dropout}} 64 \xrightarrow{\text{ReLU + Dropout}} 32 \xrightarrow{\text{ReLU}} 3\]
-      <p class="content-text">A softmax activation outputs logits for the three gesture classes: <strong>POINT</strong> (enable tracking), <strong>OPEN PALM</strong> (release gripper), and <strong>CLOSED FIST</strong> (close gripper). The command is executed only if the highest class probability exceeds 85%.</p>
-    </div>
-
-    <div class="content-box">
-      <h2>3. Coordinate Mapping & Velocity Control Model</h2>
-      <p class="content-text">Because the webcam frame and the Gazebo simulation utilize different coordinate conventions, the displacement of the hand \(\Delta\mathbf{h}\) in the camera frame is mapped to the robot base frame using a rotation matrix \(\mathbf{R}\):</p>
-      \[\mathbf{d}_{\text{robot}} = \mathbf{R} \cdot \Delta\mathbf{h}, \quad \mathbf{R} = \begin{bmatrix} 0 & 0 & 1 \\ -1 & 0 & 0 \\ 0 & -1 & 0 \end{bmatrix}\]
-      
-      <p class="content-text">Rather than mapping hand coordinates directly to absolute space (which leads to fatigue and awkward postures), this model treats hand displacement as a <strong>velocity command</strong>, functioning like a virtual joystick:</p>
-      <ul class="content-list">
-        <li><strong>Smoothing Filter:</strong> Dual exponential moving average (EMA) filters are applied to hand positions and velocities to suppress landmark detection jitter:
-        \[\mathbf{h}_{\text{filtered}} \mathrel{+}= \alpha_h \cdot (\mathbf{h}_{\text{raw}} - \mathbf{h}_{\text{filtered}}), \quad \alpha_h = \frac{\Delta t}{\tau_h + \Delta t}\]
-        with a time constant \(\tau_h = 0.12\text{ s}\).</li>
-        <li><strong>Response Curve:</strong> We apply a deadzone (\(d_{\text{dead}} = 0.02\)) and an exponential velocity response curve (\(\gamma = 1.6\)) to permit both fine precision adjustments near the center and rapid traverses at outer boundaries:
-        \[t = \min\left(\frac{|\mathbf{d}| - d_{\text{dead}}}{r_{\text{expo}}}, 1\right), \quad v = v_{\max} \cdot t^{\gamma}, \quad \mathbf{v}_{\text{target}} = \frac{\mathbf{d}}{|\mathbf{d}|} \cdot v\]
-        with \(v_{\max} = 0.15\text{ m/s}\) and \(r_{\text{expo}} = 0.15\text{ m}\).</li>
-      </ul>
-    </div>
-
-    <div class="content-box">
-      <h2>4. Inverse Kinematics & Safety Clamping</h2>
-      <p class="content-text">The target velocity vector is integrated to yield a Cartesian coordinate target \(\mathbf{p}_{\text{cmd}}\). This target is converted to joint velocities and positions via the <code>ikpy</code> numerical inverse kinematics solver using the robot's URDF model.</p>
-      <p class="content-text">To prevent robot damage and singularities, several layers of workspace protection are integrated directly into the controller:</p>
-      <ul class="content-list">
-        <li><strong>Workspace Clamping:</strong> The target is clamped to a radial shell centered at the robot base. This preserves full 360° reachability while preventing the arm from exceeding its mechanical range:
-        \[r = |\mathbf{p} - \mathbf{p}_{\text{base}}|\]
-        \[r_{\text{clamped}} = \text{clamp}(r, 0.06\text{ m}, 0.30\text{ m}), \quad z_{\text{clamped}} = \text{clamp}(z, 0.02\text{ m}, 0.35\text{ m})\]</li>
-        <li><strong>Velocity Limiting:</strong> A per-joint velocity cap prevents rapid, dangerous joint sweeps when passing near mechanical singularities:
-        \[\Delta\mathbf{q} = \text{clamp}(\mathbf{q}_{\text{new}} - \mathbf{q}_{\text{prev}}, -\omega_{\max} \cdot \Delta t, +\omega_{\max} \cdot \Delta t)\]
-        with maximum speed limit \(\omega_{\max} = 2.0\text{ rad/s}\).</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="sidebar">
-    <div class="sidebar-section">
-      <div class="sidebar-label">Tech Stack</div>
-      <span class="skill-pill">ROS 2 Humble</span>
-      <span class="skill-pill">Python 3.10</span>
-      <span class="skill-pill">PyTorch</span>
-      <span class="skill-pill">MediaPipe</span>
-      <span class="skill-pill">OpenCV</span>
-      <span class="skill-pill">Gazebo</span>
-      <span class="skill-pill">ikpy (IK)</span>
-      <span class="skill-pill">Control Systems</span>
-    </div>
-
-    <div class="sidebar-section">
-      <div class="side-card">
-        <h3>Project Focus</h3>
-        <p>This project highlights expertise in system integration across different runtimes (ROS 2 and ML-specific PyTorch/MediaPipe environments), numerical inverse kinematics solving, computer vision pipelines, and safety-centric control system design.</p>
-        <div class="chip-row">
-          <span class="mini-chip">ROS 2</span>
-          <span class="mini-chip">Deep Learning</span>
-          <span class="mini-chip">Control</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="sidebar-section">
-      <div class="sidebar-label">Project Assets</div>
-      <div class="link-row">
-        <a href="index.html#contact" class="btn-warm"><i class="fa-solid fa-envelope"></i> Contact Me</a>
-        <a href="https://github.com/Rudra-CDRI/gesture_teleoperation_ros2" target="_blank" class="btn-ghost"><i class="fa-brands fa-github"></i> View Repository</a>
       </div>
     </div>
   </div>
