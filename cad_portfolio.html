@@ -10,30 +10,15 @@
 <meta property="og:title" content="CAD Portfolio | Rudrapriya Rajesh Choudhari">
 <meta property="og:description" content="SolidWorks assemblies, engineering drawings and interactive 3D models.">
 <meta property="og:url" content="https://rudra-cdri.github.io/cad_portfolio.html">
-<meta property="og:image" content="https://rudra-cdri.github.io/assets/images/new_hero_profile.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://rudra-cdri.github.io/assets/images/social_preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" type="image/png" href="assets/images/portfolio_logo_transparent.png"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+<link rel="stylesheet" href="assets/css/project.css"/>
 <style>
 /* --- CORE STYLES --- */
-*{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{
-  font-family:'Segoe UI',system-ui,sans-serif;
-  background:#fafaf8;
-  color:#1c1c1e;
-  overflow-x:hidden;
-  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><circle cx="8" cy="8" r="4" fill="%23c97d4e"/></svg>') 8 8, auto;
-}
-a,button,.content-box,.btn-warm,.btn-ghost,.menu-toggle,.theme-btn,.cad-card,.view-btn{
-  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="4" fill="%23c97d4e"/><circle cx="10" cy="10" r="8" stroke="%23c97d4e" stroke-width="1.5" fill="none"/></svg>') 10 10, pointer !important;
-}
-::-webkit-scrollbar{width:8px;}
-::-webkit-scrollbar-track{background:#fafaf8;}
-::-webkit-scrollbar-thumb{background:#d1ccc0;border-radius:10px;}
-::-webkit-scrollbar-thumb:hover{background:#c97d4e;}
 
 #interactive-grid{
   position:fixed;inset:0;z-index:-1;pointer-events:none;
@@ -72,36 +57,9 @@ body:not(.dark){
   background:var(--page-bg);
   color:var(--text);
 }
-body.dark ::-webkit-scrollbar-track{background:#080808;}
 body.dark ::-webkit-scrollbar-thumb{background:#222;}
-body.dark ::-webkit-scrollbar-thumb:hover{background:#c97d4e;}
 
 /* nav */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:200;
-  background:var(--nav-bg);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border-col);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 48px;height:60px;
-}
-.nav-logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--text);}
-.nav-logo span{color:#c97d4e;}
-.nav-links{display:flex;gap:18px;align-items:center;}
-.nav-links a{
-  font-size:13px;color:var(--muted);text-decoration:none;font-weight:500;
-  transition:color .2s;
-}
-.nav-links a:hover{color:#c97d4e;}
-.theme-btn{
-  background:none;border:1.5px solid var(--card-border);color:var(--muted);
-  border-radius:20px;padding:5px 14px;font-size:12px;font-weight:700;
-  transition:all .2s;
-}
-.theme-btn:hover{border-color:#c97d4e;color:#c97d4e;}
-.menu-toggle{
-  display:none;background:none;border:none;font-size:20px;color:var(--text);
-}
 
 /* header */
 .proj-header-wrap{
@@ -112,10 +70,6 @@ nav{
 }
 body.dark .proj-header-wrap{
   background:linear-gradient(135deg,#0a0a0a 0%,#050505 100%);
-}
-.proj-eyebrow{
-  font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#c97d4e;
-  font-weight:700;margin-bottom:16px;display:block;
 }
 .proj-title{
   font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.08;
@@ -395,9 +349,6 @@ footer p{font-size:12px;color:var(--muted-2);}
 
 /* responsive */
 @media(max-width:900px){
-  nav{padding:0 20px;} .menu-toggle{display:block;}
-  .nav-links{ display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:flex-start; gap:16px;padding:18px 24px;background:var(--nav-bg);border-bottom:1px solid var(--border-col); }
-  .nav-links.active{display:flex;}
   .proj-header-wrap{padding:120px 24px 54px;}
   .proj-body{grid-template-columns:1fr;padding:36px 24px;gap:34px;}
   .sidebar{position:static;}
@@ -430,8 +381,10 @@ footer p{font-size:12px;color:var(--muted-2);}
 }
 
 </style>
+<link rel="stylesheet" href="assets/css/site.css"/>
 </head>
 <body class="dark">
+<script src="assets/js/site.js"></script>
 <canvas id="interactive-grid"></canvas>
 
 <nav>
@@ -439,10 +392,10 @@ footer p{font-size:12px;color:var(--muted-2);}
     <img src="assets/images/portfolio_logo_transparent.png" alt="Rudra Logo" style="height:24px;width:24px;object-fit:contain;border-radius:4px;"/>
     Rudra<span>.</span>
   </div>
-  <button class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+  <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
   <div class="nav-links" id="navLinks">
     <a href="index.html#projects"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
-    <button onclick="toggleDark()" id="theme-btn" class="theme-btn">☀️ Light</button>
+    <button aria-label="Switch light or dark theme" onclick="toggleDark()" id="theme-btn" class="theme-btn">☀️ Light</button>
   </div>
 </nav>
 
@@ -494,7 +447,7 @@ footer p{font-size:12px;color:var(--muted-2);}
 
 <div class="overlay" id="infoOverlay" onclick="closeOnOutside(event, 'infoOverlay')">
   <div class="info-modal" id="infoModalShell">
-    <button class="info-close" onclick="closeOverlay('infoOverlay')"><i class="fa-solid fa-xmark"></i></button>
+    <button aria-label="Close" class="info-close" onclick="closeOverlay('infoOverlay')"><i class="fa-solid fa-xmark"></i></button>
     <h2 class="info-title" id="infoTitle">Model Title</h2>
     <p class="info-desc" id="infoDesc">Model Description goes here.</p>
     <div class="info-btn-row">
@@ -514,16 +467,16 @@ footer p{font-size:12px;color:var(--muted-2);}
       </div>
       <div class="t-sep"></div>
       <div class="t-cluster">
-        <button class="t-btn" onclick="pv.prev()"><i class="fa-solid fa-chevron-left"></i></button>
+        <button aria-label="Previous page" class="t-btn" onclick="pv.prev()"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="t-page-wrap">
           <input class="t-page-input" type="number" id="pvInput" value="1" min="1" onchange="pv.go(this.value)" onkeydown="if(event.key==='Enter')pv.go(this.value)"/>
           <span class="t-page-of" id="pvOf">/ —</span>
         </div>
-        <button class="t-btn" onclick="pv.next()"><i class="fa-solid fa-chevron-right"></i></button>
+        <button aria-label="Next page" class="t-btn" onclick="pv.next()"><i class="fa-solid fa-chevron-right"></i></button>
       </div>
       <div class="t-sep"></div>
       <div class="t-cluster">
-        <button class="t-btn" onclick="pv.zoomOut()"><i class="fa-solid fa-minus"></i></button>
+        <button aria-label="Zoom out" class="t-btn" onclick="pv.zoomOut()"><i class="fa-solid fa-minus"></i></button>
         <select class="t-zoom-select" id="pvZoom" onchange="pv.setZoom(this.value)">
           <option value="0.5">50%</option>
           <option value="0.75">75%</option>
@@ -533,11 +486,11 @@ footer p{font-size:12px;color:var(--muted-2);}
           <option value="2">200%</option>
           <option value="fit">Fit</option>
         </select>
-        <button class="t-btn" onclick="pv.zoomIn()"><i class="fa-solid fa-plus"></i></button>
+        <button aria-label="Zoom in" class="t-btn" onclick="pv.zoomIn()"><i class="fa-solid fa-plus"></i></button>
       </div>
       <div class="t-sep"></div>
-      <button class="t-btn" onclick="toggleFullscreen(this)"><i class="fa-solid fa-expand"></i></button>
-      <button class="t-close" onclick="closeOverlay('pdfOverlay')"><i class="fa-solid fa-xmark"></i></button>
+      <button aria-label="Full screen" class="t-btn" onclick="toggleFullscreen(this)"><i class="fa-solid fa-expand"></i></button>
+      <button aria-label="Close" class="t-close" onclick="closeOverlay('pdfOverlay')"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="pdf-loading-strip"><div class="pdf-loading-bar" id="pvBar"></div></div>
     <div class="viewer-area pdf-canvas-area" id="pvArea">
@@ -567,8 +520,8 @@ footer p{font-size:12px;color:var(--muted-2);}
         <span class="t-name" id="modelTitle">3D Assembly Viewer</span>
       </div>
       <div class="t-sep"></div>
-      <button class="t-btn" onclick="toggleFullscreen(this)"><i class="fa-solid fa-expand"></i></button>
-      <button class="t-close" onclick="closeOverlay('modelOverlay')"><i class="fa-solid fa-xmark"></i></button>
+      <button aria-label="Full screen" class="t-btn" onclick="toggleFullscreen(this)"><i class="fa-solid fa-expand"></i></button>
+      <button aria-label="Close" class="t-close" onclick="closeOverlay('modelOverlay')"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="viewer-area">
       <model-viewer id="cadModelViewer" src="" camera-controls auto-rotate shadow-intensity="1" environment-image="neutral" style="width:100%; height:100%; background-color: #111; outline:none;"></model-viewer>
@@ -590,8 +543,8 @@ footer p{font-size:12px;color:var(--muted-2);}
         <span class="t-name" id="videoTitle">Animation Video</span>
       </div>
       <div class="t-sep"></div>
-      <button class="t-btn" onclick="toggleFullscreen(this)"><i class="fa-solid fa-expand"></i></button>
-      <button class="t-close" onclick="closeOverlay('videoOverlay')"><i class="fa-solid fa-xmark"></i></button>
+      <button aria-label="Full screen" class="t-btn" onclick="toggleFullscreen(this)"><i class="fa-solid fa-expand"></i></button>
+      <button aria-label="Close" class="t-close" onclick="closeOverlay('videoOverlay')"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="viewer-area" style="background:#000;">
       <video id="cadVideoPlayer" controls style="width:100%; height:100%; outline:none;">
@@ -942,80 +895,7 @@ const pv = (() => {
 /* ─────────────────────────────────────────────
    3. BACKGROUND & NAV
 ───────────────────────────────────────────── */
-function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
-function toggleDark() {
-  const body = document.body;
-  const btn = document.getElementById('theme-btn');
-  body.classList.toggle('dark');
-  btn.textContent = body.classList.contains('dark') ? '☀️ Light' : '🌙 Dark';
-}
 
-class InteractiveGrid {
-  constructor() {
-    this.canvas = document.getElementById('interactive-grid');
-    this.ctx = this.canvas.getContext('2d');
-    this.cellSize = 40;
-    this.mouse = { x: -1000, y: -1000, targetX: -1000, targetY: -1000 };
-    this.isHovering = false;
-    this.init();
-    this.bindEvents();
-    this.animate();
-  }
-  init() {
-    const dpr = window.devicePixelRatio || 1;
-    this.canvas.width = window.innerWidth * dpr;
-    this.canvas.height = window.innerHeight * dpr;
-    this.ctx.scale(dpr, dpr);
-    this.canvas.style.width = `${window.innerWidth}px`;
-    this.canvas.style.height = `${window.innerHeight}px`;
-  }
-  bindEvents() {
-    window.addEventListener('resize', () => this.init());
-    window.addEventListener('mousemove', (e) => {
-      this.mouse.targetX = e.clientX;
-      this.mouse.targetY = e.clientY;
-      this.isHovering = true;
-    });
-    window.addEventListener('mouseout', () => { this.isHovering = false; });
-  }
-  getThemeColors() {
-    const isDark = document.body.classList.contains('dark');
-    return {
-      lineColor: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.03)',
-      cellHighlight: isDark ? 'rgba(201,125,78,0.08)' : 'rgba(201,125,78,0.05)',
-      glowCenter: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
-      glowEdge: 'rgba(0,0,0,0)'
-    };
-  }
-  draw() {
-    this.ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    const colors = this.getThemeColors();
-    this.ctx.beginPath();
-    this.ctx.strokeStyle = colors.lineColor;
-    this.ctx.lineWidth = 1;
-    for (let x = 0; x <= window.innerWidth; x += this.cellSize) { this.ctx.moveTo(x, 0); this.ctx.lineTo(x, window.innerHeight); }
-    for (let y = 0; y <= window.innerHeight; y += this.cellSize) { this.ctx.moveTo(0, y); this.ctx.lineTo(window.innerWidth, y); }
-    this.ctx.stroke();
-    if (this.isHovering || Math.abs(this.mouse.x - this.mouse.targetX) > 0.1) {
-      const cellX = Math.floor(this.mouse.x / this.cellSize) * this.cellSize;
-      const cellY = Math.floor(this.mouse.y / this.cellSize) * this.cellSize;
-      this.ctx.fillStyle = colors.cellHighlight;
-      this.ctx.fillRect(cellX, cellY, this.cellSize, this.cellSize);
-      const gradient = this.ctx.createRadialGradient(this.mouse.x, this.mouse.y, 0, this.mouse.x, this.mouse.y, 150);
-      gradient.addColorStop(0, colors.glowCenter);
-      gradient.addColorStop(1, colors.glowEdge);
-      this.ctx.fillStyle = gradient;
-      this.ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-    }
-  }
-  animate() {
-    this.mouse.x += (this.mouse.targetX - this.mouse.x) * 0.15;
-    this.mouse.y += (this.mouse.targetY - this.mouse.y) * 0.15;
-    if (!this.isHovering) { this.mouse.targetX = -1000; this.mouse.targetY = -1000; }
-    this.draw();
-    requestAnimationFrame(() => this.animate());
-  }
-}
 
 document.addEventListener('DOMContentLoaded', () => { 
   new InteractiveGrid(); 

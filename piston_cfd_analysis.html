@@ -10,31 +10,14 @@
 <meta property="og:title" content="CFD Analysis of CI Engine Piston Heads | Rudrapriya Rajesh Choudhari">
 <meta property="og:description" content="Reactive-flow CFD comparison of flat-top and dish piston heads in ANSYS Forte.">
 <meta property="og:url" content="https://rudra-cdri.github.io/piston_cfd_analysis.html">
-<meta property="og:image" content="https://rudra-cdri.github.io/assets/images/new_hero_profile.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://rudra-cdri.github.io/assets/images/social_preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" type="image/png" href="assets/images/portfolio_logo_transparent.png"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="assets/css/project.css"/>
 <style>
 /* --- CORE STYLES & CUSTOM CURSORS --- */
-*{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{
-  font-family:'Segoe UI',system-ui,sans-serif;
-  background:#fafaf8;
-  color:#1c1c1e;
-  overflow-x:hidden;
-  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><circle cx="8" cy="8" r="4" fill="%23c97d4e"/></svg>') 8 8, auto;
-}
-
-a, button, .content-box, .btn-warm, .btn-ghost {
-  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="4" fill="%23c97d4e"/><circle cx="10" cy="10" r="8" stroke="%23c97d4e" stroke-width="1.5" fill="none"/></svg>') 10 10, pointer !important;
-}
-
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #fafaf8; }
-::-webkit-scrollbar-thumb { background: #d1ccc0; border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: #c97d4e; }
 
 #interactive-grid {
   position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
@@ -42,15 +25,6 @@ a, button, .content-box, .btn-warm, .btn-ghost {
 }
 
 /* --- NAV --- */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:200;
-  background:var(--nav-bg,rgba(250,250,248,0.88));
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border-col,#e8e4dc);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 48px;height:60px;
-  transition:background .3s;
-}
 
 /* --- TRUE BLACK DARK MODE --- */
 body.dark {
@@ -59,9 +33,7 @@ body.dark {
   background: #080808; 
   color: #eaeaf0;
 }
-body.dark ::-webkit-scrollbar-track { background: #080808; }
 body.dark ::-webkit-scrollbar-thumb { background: #222222; }
-body.dark ::-webkit-scrollbar-thumb:hover { background: #c97d4e; }
 
 body.dark .proj-header-wrap { background: linear-gradient(135deg, #0a0a0a 0%, #050505 100%); border-bottom-color: #222222; }
 body.dark h1.proj-title { color: #eaeaf0; }
@@ -72,24 +44,13 @@ body.dark .content-text { color: #aaa; }
 body.dark .proj-media { border-color: #222222; }
 body.dark .sidebar-label { color: #888; }
 body.dark .skill-pill { background: #1a1a1a; color: #ccc; border: 1px solid #333; }
-body.dark .nav-logo { color:#eaeaf0; }
-body.dark .nav-links a { color:#888; }
-body.dark .nav-links a:hover { color:#c97d4e; }
 body.dark footer { background:#080808; border-color:#222222; color:#555;}
 body.dark footer p { color:#555;}
 
 /* --- MOBILE NAV --- */
-.nav-logo{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:-.01em;color:#1c1c1e;}
-.nav-logo span{color:#c97d4e;}
-.nav-links{display:flex;gap:32px;align-items:center;}
-.nav-links a{font-size:13px;color:#666;text-decoration:none;font-weight:500;transition:color .2s;}
-.nav-links a:hover{color:#c97d4e;}
-.menu-toggle { display: none; font-size: 20px; color: #1c1c1e; cursor: pointer; background: none; border: none; }
-body.dark .menu-toggle { color: #eaeaf0; }
 
 /* --- PROJECT SPECIFIC LAYOUT --- */
 .proj-header-wrap{padding:140px 48px 80px;background:linear-gradient(135deg,#fdf6ee 0%,#fafaf8 60%,#f0ece8 100%);border-bottom:1px solid #e8e4dc;text-align:center;position:relative;z-index:1;}
-.proj-eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#c97d4e;font-weight:700;margin-bottom:16px;display:block;}
 h1.proj-title{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.1;letter-spacing:-.03em;color:#1c1c1e;max-width:800px;margin:0 auto 20px;}
 .proj-subtitle{font-size:1.1rem;color:#666;max-width:600px;margin:0 auto;line-height:1.6;}
 
@@ -211,7 +172,6 @@ body:not(.dark) .t-cluster { background: #f0ece8; border-color: #e0dcd4; }
   display: flex; align-items: center; justify-content: center;
   transition: background .15s, color .15s;
   flex-shrink: 0;
-  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="4" fill="%23c97d4e"/><circle cx="10" cy="10" r="8" stroke="%23c97d4e" stroke-width="1.5" fill="none"/></svg>') 10 10, pointer !important;
 }
 .t-btn:hover { background: #2a2a2a; color: #eaeaf0; }
 .t-btn:active { transform: scale(.9); }
@@ -251,7 +211,6 @@ body:not(.dark) .t-zoom-select option { background: #fff; color: #1c1c1e; }
   transition: background .15s, color .15s;
   margin-left: 2px;
   flex-shrink: 0;
-  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="4" fill="%23c97d4e"/><circle cx="10" cy="10" r="8" stroke="%23c97d4e" stroke-width="1.5" fill="none"/></svg>') 10 10, pointer !important;
 }
 .t-close:hover { background: rgba(201,80,80,.15); color: #e05555; }
 
@@ -356,15 +315,7 @@ body:not(.dark) .pdf-footer-right { color: #bbb; }
 body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #aaa; }
 
 /* responsive */
-@media(max-width:900px){
-  nav { padding: 0 24px; }
-  .menu-toggle { display: block; } 
-  .nav-links {
-    display: none; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0;
-    background: var(--nav-bg); padding: 20px 24px; border-bottom: 1px solid var(--border-col);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1); align-items: flex-start; gap: 20px;
-  }
-  .nav-links.active { display: flex; } 
+@media(max-width:900px){ 
   .proj-body{grid-template-columns:1fr;gap:40px;padding:40px 24px;}
   .proj-header-wrap{padding:120px 24px 60px;}
   .pdf-shell { width: 100%; height: 100vh; border-radius: 0; }
@@ -392,8 +343,10 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 }
 
 </style>
+<link rel="stylesheet" href="assets/css/site.css"/>
 </head>
 <body class="dark">
+<script src="assets/js/site.js"></script>
 
 <canvas id="interactive-grid"></canvas>
 
@@ -402,10 +355,10 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
     <img src="assets/images/portfolio_logo_transparent.png" alt="Rudra Logo" style="height:24px;width:24px;object-fit:contain;border-radius:4px;"/>
     Rudra<span>.</span>
   </div>
-  <button class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+  <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
   <div class="nav-links" id="navLinks">
     <a href="index.html#projects"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
-    <button onclick="toggleDark()" id="theme-btn" style="background:none;border:1.5px solid #e8e4dc;color:#555;border-radius:20px;padding:5px 14px;font-size:12px;font-weight:700;transition:all .2s;margin-left:16px;">☀️ Light</button>
+    <button aria-label="Switch light or dark theme" onclick="toggleDark()" id="theme-btn" class="theme-btn">☀️ Light</button>
   </div>
 </nav>
 
@@ -473,92 +426,7 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 /* ─────────────────────────────────────────────
    ORIGINAL SITE FUNCTIONS — untouched
 ───────────────────────────────────────────── */
-function toggleMenu() {
-  document.getElementById('navLinks').classList.toggle('active');
-}
 
-function toggleDark() {
-  const body = document.body;
-  const btn = document.getElementById('theme-btn');
-  body.classList.toggle('dark');
-  btn.textContent = body.classList.contains('dark') ? '☀️ Light' : '🌙 Dark';
-}
-
-// ── Interactive grid ──────────────────────────
-class InteractiveGrid {
-  constructor() {
-    this.canvas = document.getElementById('interactive-grid');
-    this.ctx = this.canvas.getContext('2d');
-    this.cellSize = 40;
-    this.mouse = { x: -1000, y: -1000, targetX: -1000, targetY: -1000 };
-    this.isHovering = false;
-    this.init();
-    this.bindEvents();
-    this.animate();
-  }
-  init() {
-    const dpr = window.devicePixelRatio || 1;
-    this.canvas.width = window.innerWidth * dpr;
-    this.canvas.height = window.innerHeight * dpr;
-    this.ctx.scale(dpr, dpr);
-    this.canvas.style.width = `${window.innerWidth}px`;
-    this.canvas.style.height = `${window.innerHeight}px`;
-  }
-  bindEvents() {
-    window.addEventListener('resize', () => this.init());
-    window.addEventListener('mousemove', (e) => {
-      this.mouse.targetX = e.clientX;
-      this.mouse.targetY = e.clientY;
-      this.isHovering = true;
-    });
-    window.addEventListener('mouseout', () => { this.isHovering = false; });
-  }
-  getThemeColors() {
-    const isDark = document.body.classList.contains('dark');
-    return {
-      lineColor: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.03)',
-      cellHighlight: isDark ? 'rgba(201,125,78,0.08)' : 'rgba(201,125,78,0.05)',
-      glowCenter: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
-      glowEdge: 'rgba(0,0,0,0)'
-    };
-  }
-  draw() {
-    this.ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    const colors = this.getThemeColors();
-    this.ctx.beginPath();
-    this.ctx.strokeStyle = colors.lineColor;
-    this.ctx.lineWidth = 1;
-    for (let x = 0; x <= window.innerWidth; x += this.cellSize) {
-      this.ctx.moveTo(x, 0); this.ctx.lineTo(x, window.innerHeight);
-    }
-    for (let y = 0; y <= window.innerHeight; y += this.cellSize) {
-      this.ctx.moveTo(0, y); this.ctx.lineTo(window.innerWidth, y);
-    }
-    this.ctx.stroke();
-    if (this.isHovering || Math.abs(this.mouse.x - this.mouse.targetX) > 0.1) {
-      const cellX = Math.floor(this.mouse.x / this.cellSize) * this.cellSize;
-      const cellY = Math.floor(this.mouse.y / this.cellSize) * this.cellSize;
-      this.ctx.fillStyle = colors.cellHighlight;
-      this.ctx.fillRect(cellX, cellY, this.cellSize, this.cellSize);
-      const gradient = this.ctx.createRadialGradient(
-        this.mouse.x, this.mouse.y, 0, this.mouse.x, this.mouse.y, 150
-      );
-      gradient.addColorStop(0, colors.glowCenter);
-      gradient.addColorStop(1, colors.glowEdge);
-      this.ctx.fillStyle = gradient;
-      this.ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-    }
-  }
-  animate() {
-    this.mouse.x += (this.mouse.targetX - this.mouse.x) * 0.15;
-    this.mouse.y += (this.mouse.targetY - this.mouse.y) * 0.15;
-    if (!this.isHovering) { this.mouse.targetX = -1000; this.mouse.targetY = -1000; }
-    this.draw();
-    requestAnimationFrame(() => this.animate());
-  }
-}
-
-document.addEventListener('DOMContentLoaded', () => { new InteractiveGrid(); });
 
 /* ─────────────────────────────────────────────
    CUSTOM PDF VIEWER

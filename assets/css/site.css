@@ -1,0 +1,41 @@
+/* Loaded last on every page: accessibility and small-screen fixes. */
+a:focus-visible, button:focus-visible, select:focus-visible, [role="button"]:focus-visible { outline: 2px solid #c97d4e; outline-offset: 3px; }
+input:focus-visible, textarea:focus-visible { outline: 2px solid #c97d4e; outline-offset: 1px; }
+button, .interactive-course, .t-btn { cursor: pointer; }
+.menu-toggle { min-width: 44px; min-height: 44px; }
+
+input.t-page-input { padding: 0; margin: 0; }
+
+.cv-updated { font-size: 12px; color: #888; }
+p.cv-updated { margin-top: 12px; }
+body.dark p.cv-updated { color: #999; }
+
+/* wide equations, code and tables scroll inside their box instead of widening the page */
+.main-content, .content-box, .sidebar { min-width: 0; }
+.main-content pre, .main-content table { max-width: 100%; overflow-x: auto; }
+mjx-container { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+mjx-container[display="true"] { display: block; }
+.main-content code, .content-box code { overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  body:not(.home) .proj-body { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* home page on phones: smaller photo, tighter spacing */
+@media (max-width: 600px) {
+  body.home #hero.hero-geometric { display: flex; flex-direction: column; align-items: stretch; min-height: 100svh; justify-content: center; gap: 36px; padding-top: 96px; padding-bottom: 32px; }
+  body.home .hero-img-wrap { align-self: center; width: 200px; flex: 0 0 auto; }
+  body.home .hero-photo-geo { width: 200px; height: 248px; }
+  body.home .geo-solid-shape { top: 12px; left: 12px; }
+  body.home .section { padding: 44px 18px; }
+  body.home .sec-sub { margin-bottom: 24px; }
+  body.home .projects-stack { gap: 16px !important; }
+  body.home .proj-panel .proj-img-wrap { height: 140px; }
+  body.home .proj-panel .proj-img { min-height: 140px; }
+  body.home .proj-content { padding: 16px; }
+  body.home .proj-body { margin-bottom: 8px; }
+  body.home .skill-card { padding: 18px; }
+  body.home #coursework .sec-inner > div:last-child { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  body.home .interactive-course { padding: 12px; gap: 10px; }
+  body.home .interactive-course .course-title { font-size: 13px; }
+}

@@ -11,8 +11,8 @@
 <meta property="og:title" content="Rudrapriya Rajesh Choudhari">
 <meta property="og:description" content="Mechanical engineering dual-degree student at IIT Bhubaneswar working on robotics, computer vision and electrohydrodynamic flow control.">
 <meta property="og:url" content="https://rudra-cdri.github.io/">
-<meta property="og:image" content="https://rudra-cdri.github.io/assets/images/new_hero_profile.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://rudra-cdri.github.io/assets/images/social_preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 
 <link href="assets/images/portfolio_logo_transparent.png" rel="icon" type="image/png"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
@@ -24,19 +24,8 @@ body{
   background:#fafaf8;
   color:#1c1c1e;
   overflow-x:hidden;
-  /* CUSTOM ORANGE DOT CURSOR (Hidden on mobile via media query) */
-  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><circle cx="8" cy="8" r="4" fill="%23c97d4e"/></svg>') 8 8, auto;
-}
+  }
 
-/* CUSTOM POINTER CURSOR FOR CLICKABLES */
-a, button, .ptab, .proj-panel, .mini-card, .interactive-course, .modal-close {
-  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="4" fill="%23c97d4e"/><circle cx="10" cy="10" r="8" stroke="%23c97d4e" stroke-width="1.5" fill="none"/></svg>') 10 10, pointer !important;
-}
-
-/* RESTORE STANDARD TEXT CURSOR FOR FORMS */
-input, textarea {
-  cursor: text !important;
-}
 
 /* CUSTOM SCROLLBAR */
 ::-webkit-scrollbar { display: none; }
@@ -219,9 +208,6 @@ h1.name span{color:#c97d4e;}
 .about-text strong{color:#1c1c1e;}
 
 
-
-
-
 /* MAIN PROJECT WRAPPER */
 .main-proj-wrapper {
   position: relative;
@@ -229,8 +215,6 @@ h1.name span{color:#c97d4e;}
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .main-proj-wrapper:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(0,0,0,0.06); }
-
-
 
 
 /* PROJECTS — Tabs */
@@ -325,7 +309,6 @@ body.dark .slider-btn:hover {
     flex: 0 0 calc(85% - 16px);
   }
 }
-
 
 
 .mini-card:hover{transform:scale(1.02);box-shadow:0 16px 40px rgba(0,0,0,.08);}
@@ -495,10 +478,6 @@ footer strong{color:#888;}
 }
 
 @media(max-width:900px){
-  /* Revert custom cursors on touch devices */
-  body, a, button, .ptab, .proj-panel, .mini-card, .interactive-course, input, textarea, .modal-close {
-    cursor: auto !important;
-  }
   
   /* Navigation Fix: Hamburger Menu */
   nav { padding: 0 20px; }
@@ -705,15 +684,17 @@ body:not(.dark) .pdf-kbd { background: #f0ece8; border-color: #e0dcd4; color: #a
 body.dark .cert-text{color:#aaa;}
 .tl-link{color:#c97d4e;font-weight:600;}
 </style>
+<link rel="stylesheet" href="assets/css/site.css"/>
 </head>
-<body class="dark">
+<body class="dark home">
+<script src="assets/js/site.js"></script>
 <canvas id="interactive-grid"></canvas>
 <nav>
 <div class="nav-logo">
 <img alt="Rudra Logo" src="assets/images/portfolio_logo_transparent.png" style="height:40px;width:40px;object-fit:contain;border-radius:4px;"/>
     Rudra<span>.</span>
 </div>
-<button class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+<button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
 <div class="nav-links" id="navLinks">
 <a href="#about" onclick="toggleMenu()">About</a>
 <a href="#projects" onclick="toggleMenu()">Projects</a>
@@ -721,7 +702,7 @@ body.dark .cert-text{color:#aaa;}
 <a href="#coursework" onclick="toggleMenu()">Coursework</a>
 <a href="#experience" onclick="toggleMenu()">Experience</a>
 <a href="#contact" onclick="toggleMenu()">Contact</a>
-<button class="theme-btn-polished" id="theme-btn" onclick="toggleDark(event)"><i class="fa-solid fa-sun"></i></button>
+<button aria-label="Switch light or dark theme" class="theme-btn-polished" id="theme-btn" onclick="toggleDark(event)"><i class="fa-solid fa-sun"></i></button>
 </div>
 </nav>
 <style>
@@ -892,14 +873,15 @@ body.dark .cert-text{color:#aaa;}
 <canvas id="hero-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;"></canvas>
 <div class="hero-text anim-trigger anim-parent-active" style="position:relative; z-index:2; max-width: 600px;">
 <div class="hero-socials anim-fade-in anim-d1" style="display:flex; gap: 8px; margin-bottom: 16px;">
-<a class="soc-geo" href="https://github.com/Rudra-CDRI" target="_blank"><i class="fa-brands fa-github"></i></a>
-<a class="soc-geo" href="https://www.linkedin.com/in/rudra-choudhari-030297317" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+<a class="soc-geo" aria-label="GitHub profile" href="https://github.com/Rudra-CDRI" target="_blank"><i class="fa-brands fa-github"></i></a>
+<a class="soc-geo" aria-label="LinkedIn profile" href="https://www.linkedin.com/in/rudra-choudhari-030297317" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
 </div>
 <h1 class="name-geo anim-fade-up anim-d2">RUDRAPRIYA<br/>RAJESH<br/><span>CHOUDHARI</span></h1>
 <div class="hero-btns anim-fade-up anim-d5" style="display:flex; gap: 8px; margin-top: 24px; flex-wrap:wrap;">
 <button class="btn-ghost-geo" onclick="openResume()">VIEW CV</button>
 <a class="btn-ghost-geo" href="#contact" style="text-decoration:none; display:flex; align-items:center;">GET IN TOUCH</a>
 </div>
+<p class="cv-updated anim-fade-up anim-d5"></p>
 </div>
 <div class="hero-img-wrap anim-trigger anim-scale-up anim-d3" style="position:relative; z-index:1;">
 <div class="geo-solid-shape" id="parallaxShape"></div>
@@ -1136,31 +1118,31 @@ body.dark .cert-text{color:#aaa;}
 <h2 class="sec-title">Relevant Coursework</h2>
 <p class="sec-sub">Core and elective courses that shape my technical foundation. (Click for details)</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap: 16px;">
-<div class="interactive-course" onclick="openModal('cw_robotics')">
+<div class="interactive-course" role="button" tabindex="0" onclick="openModal('cw_robotics')">
 <span style="font-size:24px;">🤖</span>
 <div><div class="course-title">Robotics</div><div class="course-type">Core</div></div>
 </div>
-<div class="interactive-course" onclick="openModal('cw_syscontrol')">
+<div class="interactive-course" role="button" tabindex="0" onclick="openModal('cw_syscontrol')">
 <span style="font-size:24px;">⚙️</span>
 <div><div class="course-title">System and Control</div><div class="course-type">Core</div></div>
 </div>
-<div class="interactive-course" onclick="openModal('cw_tom')">
+<div class="interactive-course" role="button" tabindex="0" onclick="openModal('cw_tom')">
 <span style="font-size:24px;">🔩</span>
 <div><div class="course-title">Theory of Machines</div><div class="course-type">Core</div></div>
 </div>
-<div class="interactive-course" onclick="openModal('cw_fluids')">
+<div class="interactive-course" role="button" tabindex="0" onclick="openModal('cw_fluids')">
 <span style="font-size:24px;">💧</span>
 <div><div class="course-title">Fluid Dynamics</div><div class="course-type">Core</div></div>
 </div>
-<div class="interactive-course" onclick="openModal('cw_heat')">
+<div class="interactive-course" role="button" tabindex="0" onclick="openModal('cw_heat')">
 <span style="font-size:24px;">🌡️</span>
 <div><div class="course-title">Heat Transfer &amp; Thermo</div><div class="course-type">Core</div></div>
 </div>
-<div class="interactive-course" onclick="openModal('cw_programming')">
+<div class="interactive-course" role="button" tabindex="0" onclick="openModal('cw_programming')">
 <span style="font-size:24px;">💻</span>
 <div><div class="course-title">Programming &amp; Data Str.</div><div class="course-type">Core</div></div>
 </div>
-<div class="interactive-course" onclick="openModal('cw_math')">
+<div class="interactive-course" role="button" tabindex="0" onclick="openModal('cw_math')">
 <span style="font-size:24px;">📈</span>
 <div><div class="course-title">Linear Alg &amp; Numerical</div><div class="course-type">Core</div></div>
 </div>
@@ -1219,18 +1201,18 @@ body.dark .cert-text{color:#aaa;}
 <form id="contactForm" onsubmit="handleContactSubmit(event)">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap: 16px;">
 <div>
-<label>Name</label>
-<input name="name" placeholder="Your name" required="" type="text"/>
+<label for="cf-name">Name</label>
+<input id="cf-name" name="name" placeholder="Your name" required="" type="text"/>
 </div>
 <div>
-<label>Email</label>
-<input name="email" placeholder="you@institution.edu" required="" type="email"/>
+<label for="cf-email">Email</label>
+<input id="cf-email" name="email" placeholder="you@institution.edu" required="" type="email"/>
 </div>
 </div>
-<label>Subject</label>
-<input name="subject" placeholder="Research internship · Collaboration · Other" required="" type="text"/>
-<label>Message</label>
-<textarea name="message" placeholder="Write your message here..." required=""></textarea>
+<label for="cf-subject">Subject</label>
+<input id="cf-subject" name="subject" placeholder="Research internship · Collaboration · Other" required="" type="text"/>
+<label for="cf-message">Message</label>
+<textarea id="cf-message" name="message" placeholder="Write your message here..." required=""></textarea>
 <button class="btn-warm" id="submitBtn" type="submit">Send Message</button>
 </form>
 <div class="social-row">
@@ -1248,7 +1230,7 @@ body.dark .cert-text{color:#aaa;}
 </footer>
 <div class="modal-overlay" id="projectModal" onclick="closeModalOnOutsideClick(event)">
 <div class="modal-content">
-<button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+<button aria-label="Close" class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
 <h3 class="modal-title" id="modalTitle">Project Title</h3>
 <p class="modal-desc" id="modalDesc">Project description goes here...</p>
 <div class="modal-actions" id="modalActions">
@@ -1256,72 +1238,6 @@ body.dark .cert-text{color:#aaa;}
 </div>
 </div>
 <script>
-// Mobile Menu Toggle
-function toggleMenu() {
-  const navLinks = document.getElementById('navLinks');
-  navLinks.classList.toggle('active');
-}
-
-// Dark mode logic
-function toggleDark(e) {
-  const isDark = document.body.classList.contains('dark');
-  
-  function executeThemeToggle() {
-    document.body.classList.toggle('dark');
-    const isNowDark = document.body.classList.contains('dark');
-    const btn = document.getElementById('theme-btn');
-    if(btn) btn.innerHTML = isNowDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
-  }
-
-  if (!document.startViewTransition) {
-    executeThemeToggle();
-    return;
-  }
-
-  let x = innerWidth - 40;
-  let y = 40;
-  if (e && e.clientX !== undefined) {
-    x = e.clientX;
-    y = e.clientY;
-  } else {
-    const btn = document.getElementById('theme-btn');
-    if(btn) {
-      const rect = btn.getBoundingClientRect();
-      x = rect.left + rect.width / 2;
-      y = rect.top + rect.height / 2;
-    }
-  }
-
-  const endRadius = Math.hypot(
-    Math.max(x, innerWidth - x),
-    Math.max(y, innerHeight - y)
-  );
-
-  const transition = document.startViewTransition(() => {
-    executeThemeToggle();
-  });
-
-  transition.ready.then(() => {
-    const clipPath = [
-      `circle(0px at ${x}px ${y}px)`,
-      `circle(${endRadius}px at ${x}px ${y}px)`
-    ];
-    
-    document.documentElement.animate(
-      {
-        clipPath: clipPath,
-      },
-      {
-        duration: 500,
-        easing: 'ease-out',
-        pseudoElement: '::view-transition-new(root)',
-      }
-    );
-  });
-}
-
-// Project Tabs Logic
-
 
 
 // CENTRAL ANIMATION SYSTEM (PHASE 3)
@@ -1346,7 +1262,6 @@ const animObserver = new IntersectionObserver((entries, observer) => {
 }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
 
 document.querySelectorAll('.anim-trigger').forEach(el => animObserver.observe(el));
-
 
 
 // Timeline Scroll Animation
@@ -1377,9 +1292,6 @@ window.addEventListener('scroll', () => {
 });
 // Trigger once on load
 window.dispatchEvent(new Event('scroll'));
-
-
-
 
 
 // Interactive Particle Background for Hero
@@ -1572,110 +1484,6 @@ function closeModalOnOutsideClick(event) {
 }
 
 
-
-// ==========================================
-// HIGH-PERFORMANCE INTERACTIVE CANVAS GRID
-// ==========================================
-class InteractiveGrid {
-  constructor() {
-    this.canvas = document.getElementById('interactive-grid');
-    this.ctx = this.canvas.getContext('2d');
-    
-    this.cellSize = 40;
-    this.mouse = { x: -1000, y: -1000, targetX: -1000, targetY: -1000 };
-    this.isHovering = false;
-    
-    this.init();
-    this.bindEvents();
-    this.animate();
-  }
-
-  init() {
-    const dpr = window.devicePixelRatio || 1;
-    this.canvas.width = window.innerWidth * dpr;
-    this.canvas.height = window.innerHeight * dpr;
-    this.ctx.scale(dpr, dpr);
-    this.canvas.style.width = `${window.innerWidth}px`;
-    this.canvas.style.height = `${window.innerHeight}px`;
-  }
-
-  bindEvents() {
-    window.addEventListener('resize', () => this.init());
-    window.addEventListener('mousemove', (e) => {
-      this.mouse.targetX = e.clientX;
-      this.mouse.targetY = e.clientY;
-      this.isHovering = true;
-    });
-    window.addEventListener('mouseout', () => {
-      this.isHovering = false;
-    });
-  }
-
-  getThemeColors() {
-    const isDark = document.body.classList.contains('dark');
-    return {
-      lineColor: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.08)',
-      cellHighlight: isDark ? 'rgba(201, 125, 78, 0.08)' : 'rgba(201, 125, 78, 0.05)', 
-      glowCenter: isDark ? 'rgba(255, 255, 255, 0.03)' : 'rgba(0, 0, 0, 0.02)',
-      glowEdge: 'rgba(0, 0, 0, 0)'
-    };
-  }
-
-  draw() {
-    this.ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-    const colors = this.getThemeColors();
-
-    this.ctx.beginPath();
-    this.ctx.strokeStyle = colors.lineColor;
-    this.ctx.lineWidth = 1;
-
-    for (let x = 0; x <= window.innerWidth; x += this.cellSize) {
-      this.ctx.moveTo(x, 0);
-      this.ctx.lineTo(x, window.innerHeight);
-    }
-    for (let y = 0; y <= window.innerHeight; y += this.cellSize) {
-      this.ctx.moveTo(0, y);
-      this.ctx.lineTo(window.innerWidth, y);
-    }
-    this.ctx.stroke();
-
-    if (this.isHovering || Math.abs(this.mouse.x - this.mouse.targetX) > 0.1) {
-      const cellX = Math.floor(this.mouse.x / this.cellSize) * this.cellSize;
-      const cellY = Math.floor(this.mouse.y / this.cellSize) * this.cellSize;
-
-      this.ctx.fillStyle = colors.cellHighlight;
-      this.ctx.fillRect(cellX, cellY, this.cellSize, this.cellSize);
-
-      const gradient = this.ctx.createRadialGradient(
-        this.mouse.x, this.mouse.y, 0, 
-        this.mouse.x, this.mouse.y, 150 
-      );
-      gradient.addColorStop(0, colors.glowCenter);
-      gradient.addColorStop(1, colors.glowEdge);
-      
-      this.ctx.fillStyle = gradient;
-      this.ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-    }
-  }
-
-  animate() {
-    this.mouse.x += (this.mouse.targetX - this.mouse.x) * 0.15;
-    this.mouse.y += (this.mouse.targetY - this.mouse.y) * 0.15;
-
-    if (!this.isHovering) {
-      this.mouse.targetX = -1000;
-      this.mouse.targetY = -1000;
-    }
-
-    this.draw();
-    requestAnimationFrame(() => this.animate());
-  }
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  new InteractiveGrid();
-});
-
   // CONTACT FORM LOGIC (Integrated with Web3Forms)
 async function handleContactSubmit(event) {
   event.preventDefault(); 
@@ -1740,17 +1548,17 @@ async function handleContactSubmit(event) {
 </div>
 <div class="t-sep"></div>
 <div class="t-cluster">
-<button class="t-btn" onclick="pv.prev()"><i class="fa-solid fa-chevron-left"></i></button>
+<button aria-label="Previous page" class="t-btn" onclick="pv.prev()"><i class="fa-solid fa-chevron-left"></i></button>
 <div class="t-page-wrap">
-<input class="t-page-input" id="pvInput" min="1" onchange="pv.go(this.value)" onkeydown="if(event.key==='Enter')pv.go(this.value)" type="number" value="1"/>
+<input class="t-page-input" id="pvInput" aria-label="Page number" min="1" onchange="pv.go(this.value)" onkeydown="if(event.key==='Enter')pv.go(this.value)" type="number" value="1"/>
 <span class="t-page-of" id="pvOf">/ —</span>
 </div>
-<button class="t-btn" onclick="pv.next()"><i class="fa-solid fa-chevron-right"></i></button>
+<button aria-label="Next page" class="t-btn" onclick="pv.next()"><i class="fa-solid fa-chevron-right"></i></button>
 </div>
 <div class="t-sep"></div>
 <div class="t-cluster">
-<button class="t-btn" onclick="pv.zoomOut()"><i class="fa-solid fa-minus"></i></button>
-<select class="t-zoom-select" id="pvZoom" onchange="pv.setZoom(this.value)">
+<button aria-label="Zoom out" class="t-btn" onclick="pv.zoomOut()"><i class="fa-solid fa-minus"></i></button>
+<select class="t-zoom-select" id="pvZoom" aria-label="Zoom level" onchange="pv.setZoom(this.value)">
 <option value="0.5">50%</option>
 <option value="0.75">75%</option>
 <option selected="" value="1">100%</option>
@@ -1759,11 +1567,11 @@ async function handleContactSubmit(event) {
 <option value="2">200%</option>
 <option value="fit">Fit</option>
 </select>
-<button class="t-btn" onclick="pv.zoomIn()"><i class="fa-solid fa-plus"></i></button>
+<button aria-label="Zoom in" class="t-btn" onclick="pv.zoomIn()"><i class="fa-solid fa-plus"></i></button>
 </div>
 <div class="t-sep"></div>
-<button class="t-btn" onclick="toggleFullscreen(this)"><i class="fa-solid fa-expand"></i></button>
-<button class="t-close" onclick="closeOverlay('pdfOverlay')"><i class="fa-solid fa-xmark"></i></button>
+<button aria-label="Full screen" class="t-btn" onclick="toggleFullscreen(this)"><i class="fa-solid fa-expand"></i></button>
+<button aria-label="Close" class="t-close" onclick="closeOverlay('pdfOverlay')"><i class="fa-solid fa-xmark"></i></button>
 </div>
 <div class="pdf-loading-strip"><div class="pdf-loading-bar" id="pvBar"></div></div>
 <div class="viewer-area pdf-canvas-area" id="pvArea">
@@ -1779,15 +1587,34 @@ async function handleContactSubmit(event) {
 <span class="pdf-f-pill" id="pvPageBadge">Page 1</span>
 </div>
 <div class="pdf-footer-right">
+<span class="cv-updated"></span> ·
 <span class="pdf-kbd">Esc</span> close
       </div>
 </div>
 </div>
 </div>
-<!-- PDF.js Engine -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+// RULE: whenever assets/documents/my_resume.pdf is replaced, change this date (YYYY-MM-DD).
+const CV_UPDATED = '2026-12-27';
+const CV_URL = 'assets/documents/my_resume.pdf?v=' + CV_UPDATED;  // new date = browsers fetch the new file
+
+document.querySelectorAll('.cv-updated').forEach(el => {
+  el.textContent = 'CV updated ' + new Date(CV_UPDATED + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+});
+document.getElementById('pvDownloadBtn').href = CV_URL;
+
+// PDF.js is only downloaded the first time someone opens the CV
+let pdfJsLoading;
+function loadPdfJs() {
+  const base = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  return pdfJsLoading ||= new Promise((resolve, reject) => {
+    const tag = document.createElement('script');
+    tag.src = base + 'pdf.min.js';
+    tag.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js'; resolve(); };
+    tag.onerror = () => { pdfJsLoading = null; tag.remove(); reject(new Error('The PDF viewer did not load. Use the download button.')); };
+    document.head.appendChild(tag);
+  });
+}
 
 const pv = (() => {
   let _pdf = null, _total = 0, _cur = 1, _scale = 1, _fitScale = 1;
@@ -1908,6 +1735,7 @@ const pv = (() => {
       setBar(8);
 
       try {
+        await loadPdfJs();
         const absoluteUrl = new URL(urlStr, window.location.href).href;
         const task = pdfjsLib.getDocument({
           url: absoluteUrl,
@@ -1953,7 +1781,7 @@ const pv = (() => {
 
 function openResume() {
   document.getElementById('pdfOverlay').classList.add('show');
-  pv.load('assets/documents/my_resume.pdf');
+  pv.load(CV_URL);
 }
 
 function closeOverlay(id) {
