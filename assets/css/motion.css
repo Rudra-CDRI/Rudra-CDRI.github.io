@@ -1,0 +1,124 @@
+/* Movement: page transitions, theme reveal, menu, modal, project rail and hero sizing. Loaded last. */
+
+/* soft cross-fade when moving between pages */
+@view-transition { navigation: auto; }
+
+/* light/dark: the new theme grows out of the button (see toggleDark in site.js) */
+html.theming::view-transition-old(root),
+html.theming::view-transition-new(root) { animation: none; mix-blend-mode: normal; display: block; }
+html.theming *, html.theming *::before, html.theming *::after { transition: none !important; }
+
+#theme-btn i { display: inline-block; animation: spin-in .55s cubic-bezier(.16,1,.3,1); }
+@keyframes spin-in { from { rotate: -120deg; scale: .3; opacity: 0; } }
+
+/* phone menu slides down, links follow one by one */
+@media (max-width: 900px) {
+  .nav-links.active { animation: drop .35s cubic-bezier(.16,1,.3,1); }
+  .nav-links.active > * { animation: rise .45s cubic-bezier(.16,1,.3,1) backwards; }
+  .nav-links.active > :nth-child(2) { animation-delay: .04s; }
+  .nav-links.active > :nth-child(3) { animation-delay: .08s; }
+  .nav-links.active > :nth-child(4) { animation-delay: .12s; }
+  .nav-links.active > :nth-child(5) { animation-delay: .16s; }
+  .nav-links.active > :nth-child(n+6) { animation-delay: .2s; }
+}
+@keyframes drop { from { opacity: 0; translate: 0 -12px; } }
+@keyframes rise { from { opacity: 0; translate: 0 10px; } }
+
+/* coursework pop-up */
+.modal-overlay.show { animation: fade .25s ease; }
+.modal-overlay.show .modal-content { animation: pop .4s cubic-bezier(.16,1,.3,1); }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; translate: 0 24px; scale: .96; } }
+
+/* press feedback */
+.btn-warm, .btn-ghost, .btn-ghost-geo, .soc, .soc-geo, .rail-btn { transition: translate .25s cubic-bezier(.16,1,.3,1), scale .15s, background-color .25s, border-color .25s, color .25s; }
+.btn-warm:hover, .btn-ghost:hover, .btn-ghost-geo:hover, .soc-geo:hover { translate: 0 -2px; }
+.btn-warm:active, .btn-ghost:active, .btn-ghost-geo:active, .soc:active, .rail-btn:active { scale: .96; }
+
+/* ---------- hero at every width ---------- */
+@media (min-width: 640px) {
+  body.home #hero.hero-geometric { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(24px, 5vw, 80px); min-height: 100svh; padding: 96px clamp(28px, 5vw, 56px) 56px; text-align: left; }
+  body.home #hero .hero-img-wrap { order: 0; width: auto; justify-self: end; margin-right: 20px; }
+  body.home #hero .hero-photo-geo { width: min(420px, 46vw); height: auto; aspect-ratio: 42 / 52; }
+}
+@media (min-width: 640px) and (max-width: 1100px) {
+  body.home #hero .name-geo { font-size: clamp(2.4rem, 6.4vw, 4.8rem); }
+  body.home #hero .btn-ghost-geo { padding: 14px 20px !important; }
+}
+/* phones held sideways: size the photo by the height that is left */
+@media (min-width: 640px) and (max-height: 540px) {
+  body.home #hero .hero-photo-geo { width: min(300px, 66vh); }
+  body.home #hero .name-geo { font-size: clamp(2.2rem, 11vh, 3.6rem); }
+  .scroll-cue { display: none; }
+}
+@media (max-width: 639px) {
+  body.home #hero.hero-geometric { display: flex; flex-direction: column; align-items: stretch; justify-content: center; min-height: 100svh; gap: 36px; padding: 96px 24px 32px; text-align: left; }
+  body.home #hero .hero-img-wrap { order: -1; align-self: center; width: 200px; flex: 0 0 auto; }
+  body.home #hero .hero-photo-geo { width: 200px; height: 248px; }
+  body.home #hero .geo-solid-shape { top: 12px; left: 12px; }
+  .scroll-cue { display: none; }
+}
+
+/* ---------- projects as a swipeable row ---------- */
+body.home .main-proj-wrapper.main-proj-wrapper { transition: opacity .5s ease, transform .7s cubic-bezier(.16,1,.3,1), translate .35s cubic-bezier(.16,1,.3,1), border-color .3s; }
+body.home .main-proj-wrapper:hover { translate: 0 -6px; }
+body.home .projects-stack.is-rail { display: flex !important; gap: 22px !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px 0 2px; cursor: grab; overscroll-behavior-x: contain; }
+body.home .projects-stack.is-rail::-webkit-scrollbar { display: none; }
+body.home .projects-stack.is-rail.dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+body.home .projects-stack.is-rail.dragging * { cursor: grabbing !important; }
+body.home .projects-stack.is-rail > .main-proj-wrapper { flex: 0 0 min(430px, 84%); scroll-snap-align: start; }
+body.home .projects-stack.is-rail > .main-proj-wrapper .proj-img-wrap { height: 240px !important; }
+body.home .projects-stack.is-rail > .main-proj-wrapper .proj-title { font-size: 21px; }
+body.home .projects-stack.is-rail > .main-proj-wrapper.is-off { opacity: .4; }
+
+.rail-bar { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
+.rail-track { flex: 1; height: 2px; background: var(--line); position: relative; overflow: hidden; }
+.rail-thumb { position: absolute; inset: 0 auto 0 0; background: var(--copper); }
+.rail-btn { height: 42px; min-width: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: transparent; border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+.rail-btn:hover { border-color: var(--copper); color: var(--copper); }
+.rail-btn:disabled { opacity: .3; cursor: default; }
+.rail-all { padding: 0 18px; border-color: rgba(201,125,78,.55); color: var(--copper); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.rail-bar.is-grid { justify-content: flex-end; }
+.rail-bar.is-grid > :not(.rail-all) { display: none; }
+@media (max-width: 600px) {
+  .rail-bar .rail-arrow { display: none; }
+  body.home .projects-stack.is-rail { gap: 14px !important; }
+  body.home .projects-stack.is-rail > .main-proj-wrapper .proj-img-wrap { height: 170px !important; }
+}
+
+/* ambient movement is the part to drop for visitors who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue::after, .hero-blob, .hero-eyebrow .dot { animation: none !important; }
+}
+
+/* very wide screens: keep the hero's two halves within reach of each other */
+@media (min-width: 1440px) {
+  body.home #hero.hero-geometric { padding-left: calc((100% - 1320px) / 2); padding-right: calc((100% - 1320px) / 2); }
+}
+/* narrow phones: let grid columns shrink instead of pushing the page wider */
+@media (max-width: 700px) {
+  body.home .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.home .interactive-course { min-width: 0; padding: 12px 10px; }
+  body.home .interactive-course .course-title { overflow-wrap: anywhere; }
+}
+@media (max-width: 420px) {
+  body.home .interactive-course > i:first-child { width: 32px; height: 32px; font-size: 14px; }
+}
+
+/* ---------- mini projects as a swipeable row ---------- */
+body.home .mini-grid.is-rail { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 6px 0 2px; cursor: grab; overscroll-behavior-x: contain; }
+body.home .mini-grid.is-rail::-webkit-scrollbar { display: none; }
+body.home .mini-grid.is-rail.dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+body.home .mini-grid.is-rail > .mini-card { flex: 0 0 min(340px, 82%); scroll-snap-align: start; }
+body.home .mini-grid.is-rail > .mini-card .mini-card-img { height: 170px; }
+body.home .mini-card.mini-card { transition: opacity .5s ease, transform .7s cubic-bezier(.16,1,.3,1), translate .35s cubic-bezier(.16,1,.3,1), border-color .3s; }
+body.home .mini-grid.is-rail > .mini-card.is-off { opacity: .4; }
+.rail-bar.fits { display: none; }
+
+/* click a picture on a project page to see it large */
+.main-content img.zoomable { cursor: zoom-in; }
+.lightbox { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(0,0,0,.9); cursor: zoom-out; animation: fade .25s ease; }
+.lightbox img { max-width: 100%; max-height: 100%; background: #fff; animation: pop .4s cubic-bezier(.16,1,.3,1); }
+
+@media (max-width: 1100px) { body.home .mini-grid:not(.is-rail) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { body.home .mini-grid:not(.is-rail) { grid-template-columns: minmax(0, 1fr); } }

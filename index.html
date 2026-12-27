@@ -126,13 +126,6 @@ body.dark .proj-tabs-container { background: #080808 !important; border-bottom-c
   }
 
 
-/* VIEW TRANSITIONS - THEME TOGGLE */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-  display: block;
-}
 
 /* NAV LINKS & HAMBURGER */
 .nav-logo{display:flex;align-items:center;gap: 8px;font-size:24px;font-weight:700;letter-spacing:-.01em;color:#1c1c1e;}
@@ -330,10 +323,6 @@ body.dark .slider-btn:hover {
 .proj-panel .proj-img { width: 100%; height: 100%; object-fit: cover; min-height: 180px; transform-origin: center; border-radius: 0; transition: transform 0.4s ease-out, filter 0.4s ease-out; }
 
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  
-}
 
 /* COURSEWORK */
 .interactive-course {
@@ -460,10 +449,6 @@ footer strong{color:#888;}
 .anim-d4 { transition-delay: 400ms; }
 .anim-d5 { transition-delay: 500ms; }
 
-/* Reduced Motion Override */
-@media (prefers-reduced-motion: reduce) {
-  .anim-fade-up, .anim-scale-up { transform: none !important; transition: opacity 0.4s ease !important; }
-}
 
 /* SCROLL REVEAL (Legacy to be removed) */
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1), transform 550ms cubic-bezier(0.16, 1, 0.3, 1); }
@@ -685,6 +670,8 @@ body.dark .cert-text{color:#aaa;}
 .tl-link{color:#c97d4e;font-weight:600;}
 </style>
 <link rel="stylesheet" href="assets/css/site.css"/>
+<link rel="stylesheet" href="assets/css/home.css"/>
+<link rel="stylesheet" href="assets/css/motion.css"/>
 </head>
 <body class="dark home">
 <script src="assets/js/site.js"></script>
@@ -887,6 +874,7 @@ body.dark .cert-text{color:#aaa;}
 <div class="geo-solid-shape" id="parallaxShape"></div>
 <div class="photo-outline-wrap"><img alt="Rudrapriya Rajesh Choudhari" class="hero-photo-geo" id="parallaxImg" src="assets/images/new_hero_profile.jpg"/></div>
 </div>
+<a class="scroll-cue" href="#about" aria-label="Scroll to About"></a>
 </section>
 <section class="section section-alt" id="about">
 <div class="sec-inner">
@@ -912,9 +900,9 @@ body.dark .cert-text{color:#aaa;}
 <div class="proj-num">Robotics &amp; CV</div>
 <div class="proj-title">ROS 2 Gesture-Controlled Robotic Arm</div>
 <p class="proj-body">Hand-gesture teleoperation of a simulated OpenManipulator-X using MediaPipe landmarks, a PyTorch classifier and inverse kinematics.</p>
-<div class="proj-tools">Tools: <span>ROS 2 · Gazebo · PyTorch · MediaPipe</span></div>
-<div style="margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; padding-top: 16px;">
-<a class="btn-warm" href="gesture_teleoperation.html">Project Details</a>
+<div class="tool-chips"><span>ROS 2</span><span>Gazebo</span><span>PyTorch</span><span>MediaPipe</span></div>
+<div class="card-actions">
+<a class="card-link" href="gesture_teleoperation.html">Project details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </div>
 </div>
 </div>
@@ -924,9 +912,9 @@ body.dark .cert-text{color:#aaa;}
 <div class="proj-num">Research · Ongoing</div>
 <div class="proj-title">EHD Flow Control Device</div>
 <p class="proj-body">A DC-corona actuator for controlling a jet with no moving parts. Four electrode configurations tested; best airflow near a 30&nbsp;mm gap.</p>
-<div class="proj-tools">Tools: <span>High-voltage DC · COMSOL · Prototyping</span></div>
-<div style="margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; padding-top: 16px;">
-<a class="btn-warm" href="ionic_wind.html">Project Details</a>
+<div class="tool-chips"><span>High-voltage DC</span><span>COMSOL</span><span>Prototyping</span></div>
+<div class="card-actions">
+<a class="card-link" href="ionic_wind.html">Project details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </div>
 </div>
 </div>
@@ -936,7 +924,7 @@ body.dark .cert-text{color:#aaa;}
 <div class="proj-num">e-Yantra · Ongoing</div>
 <div class="proj-title">Hola the Explorer</div>
 <p class="proj-body">Multi-robot navigation and payload transport for the e-Yantra Robotics Competition, IIT Bombay. Qualified for Stage 2.</p>
-<div class="proj-tools">Tools: <span>Multi-robot systems</span></div>
+<div class="tool-chips"><span>Multi-robot systems</span></div>
 </div>
 </div>
 <div class="main-proj-wrapper proj-panel anim-fade-up" id="pp3">
@@ -945,7 +933,7 @@ body.dark .cert-text{color:#aaa;}
 <div class="proj-num">Swarm Robotics</div>
 <div class="proj-title">Multi-Drone Swarm Coordination</div>
 <p class="proj-body">Synchronised formation flying with Pluto 1.2 drones, with 39 successful camera-guided hardware takeoffs and landings.</p>
-<div class="proj-tools">Tools: <span>Python · Gazebo · ArUco</span></div>
+<div class="tool-chips"><span>Python</span><span>Gazebo</span><span>ArUco</span></div>
 </div>
 </div>
 <div class="main-proj-wrapper proj-panel anim-fade-up" id="pp4">
@@ -954,9 +942,9 @@ body.dark .cert-text{color:#aaa;}
 <div class="proj-num">Simulation</div>
 <div class="proj-title">CFD Analysis of CI Engine Pistons</div>
 <p class="proj-body">Team study of flat-top and dish pistons in ANSYS Forte. The dish piston burned more completely, peaking near 1550&nbsp;K against 1325&nbsp;K.</p>
-<div class="proj-tools">Tools: <span>ANSYS Forte · CHEMKIN-Pro</span></div>
-<div style="margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; padding-top: 16px;">
-<a class="btn-warm" href="piston_cfd_analysis.html">Project Details</a>
+<div class="tool-chips"><span>ANSYS Forte</span><span>CHEMKIN-Pro</span></div>
+<div class="card-actions">
+<a class="card-link" href="piston_cfd_analysis.html">Project details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </div>
 </div>
 </div>
@@ -966,9 +954,9 @@ body.dark .cert-text{color:#aaa;}
 <div class="proj-num">Kinematics</div>
 <div class="proj-title">2-DOF Robotic Manipulator</div>
 <p class="proj-body">Forward, inverse and velocity kinematics with trapezoidal trajectory planning for a planar arm.</p>
-<div class="proj-tools">Tools: <span>MATLAB · Simulink · Simscape</span></div>
-<div style="margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; padding-top: 16px;">
-<a class="btn-warm" href="2-dof_robotic_manipulator.html">Project Details</a>
+<div class="tool-chips"><span>MATLAB</span><span>Simulink</span><span>Simscape</span></div>
+<div class="card-actions">
+<a class="card-link" href="2-dof_robotic_manipulator.html">Project details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </div>
 </div>
 </div>
@@ -978,10 +966,10 @@ body.dark .cert-text{color:#aaa;}
 <div class="proj-num">Team Project</div>
 <div class="proj-title">Krishi Drone UAV</div>
 <p class="proj-body">e-Yantra quadrotor for targeted crop spraying. My part: hardware setup, testing and PID tuning.</p>
-<div class="proj-tools">Tools: <span>ROS 2 · Gazebo · Python</span></div>
-<div style="margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; padding-top: 16px;">
-<a class="btn-warm" href="krishi_drone.html">Project Details</a>
-<a class="btn-ghost" href="https://github.com/SATHYAGITH368/krishi-drone" style="color: #c97d4e; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View Repository</a>
+<div class="tool-chips"><span>ROS 2</span><span>Gazebo</span><span>Python</span></div>
+<div class="card-actions">
+<a class="card-link" href="krishi_drone.html">Project details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+<a class="card-repo" href="https://github.com/SATHYAGITH368/krishi-drone" target="_blank" rel="noopener" aria-label="View repository"><i class="fa-brands fa-github"></i></a>
 </div>
 </div>
 </div>
@@ -996,55 +984,51 @@ body.dark .cert-text{color:#aaa;}
 <h2 class="sec-title" style="margin-bottom:8px;">Mini Projects</h2>
 <p class="sec-sub" style="margin-bottom:0;">Coursework and side projects.</p>
 </div>
-<div style="display:flex; gap:12px; padding-bottom:4px;">
-<button aria-label="Scroll left" class="slider-btn" onclick="const s=document.querySelector('.mini-grid'); s.scrollBy({left: -(s.querySelector('.mini-card').offsetWidth+24), behavior: 'smooth'})"><i class="fa-solid fa-arrow-left"></i></button>
-<button aria-label="Scroll right" class="slider-btn" onclick="const s=document.querySelector('.mini-grid'); s.scrollBy({left: (s.querySelector('.mini-card').offsetWidth+24), behavior: 'smooth'})"><i class="fa-solid fa-arrow-right"></i></button>
-</div>
 </div>
 <div class="mini-grid anim-trigger anim-auto-stagger">
-<div class="mini-card anim-fade-up">
+<div class="mini-card anim-fade-up" style="position:relative">
 <img alt="IoT Weather Station" class="mini-card-img" src="assets/images/iot_dashboard.png"/>
 <div class="mini-card-body">
 <div class="mini-card-num">Internet of Things</div>
 <div class="mini-card-title">IoT Weather Station &amp; Alert System</div>
 <p style="font-size:12px;color:#888;line-height:1.65;margin: 8px 0 8px;">Simulated ESP32 sensor-to-cloud pipeline with a live ThingSpeak dashboard and email alerts.</p>
-<div class="mini-card-tools">ESP32 · C++ · ThingSpeak · Wokwi</div>
-<div style="margin-top: 16px; display: flex; gap: 8px;">
-<a class="btn-warm" href="iot_weather_station.html" style="font-size: 12px; padding: 6px 16px;">Project Details</a>
+<div class="tool-chips"><span>ESP32</span><span>C++</span><span>ThingSpeak</span><span>Wokwi</span></div>
+<div class="card-actions">
+<a class="card-link" href="iot_weather_station.html">Project details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </div>
 </div>
 </div>
-<div class="mini-card anim-fade-up">
+<div class="mini-card anim-fade-up" style="position:relative">
 <img alt="CAD modelling" class="mini-card-img" src="assets/images/cad_portfolio_thumb.jpg"/>
 <div class="mini-card-body">
 <div class="mini-card-num">Coursework</div>
 <div class="mini-card-title">CAD Modelling Portfolio</div>
 <p style="font-size:12px;color:#888;line-height:1.65;margin: 8px 0 8px;">SolidWorks assemblies, detail drawings and interactive 3D models.</p>
-<div class="mini-card-tools">SolidWorks</div>
-<div style="margin-top: 16px; display: flex; gap: 8px;">
-<a class="btn-warm" href="cad_portfolio.html" style="font-size: 12px; padding: 6px 16px;">Project Details</a>
+<div class="tool-chips"><span>SolidWorks</span></div>
+<div class="card-actions">
+<a class="card-link" href="cad_portfolio.html">Project details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </div>
 </div>
 </div>
-<div class="mini-card anim-fade-up">
+<div class="mini-card anim-fade-up" style="position:relative">
 <img alt="Industrial Gripper" class="mini-card-img" src="assets/images/gripper_ansys.png"/>
 <div class="mini-card-body">
 <div class="mini-card-num">Industrial Design</div>
 <div class="mini-card-title">2-Finger Industrial Gripper</div>
 <p style="font-size:12px;color:#888;line-height:1.65;margin: 8px 0 8px;">Gear-driven parallel-jaw gripper for 10&nbsp;kg payloads; static FEA gave a minimum factor of safety of 3.41.</p>
-<div class="mini-card-tools">SolidWorks · ANSYS Workbench</div>
-<div style="margin-top: 16px; display: flex; gap: 8px;">
-<a class="btn-warm" href="industrial_gripper.html" style="font-size: 12px; padding: 6px 16px;">Project Details</a>
+<div class="tool-chips"><span>SolidWorks</span><span>ANSYS Workbench</span></div>
+<div class="card-actions">
+<a class="card-link" href="industrial_gripper.html">Project details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </div>
 </div>
 </div>
-<div class="mini-card anim-fade-up">
-<div class="mini-card-img ph-img" role="img" aria-label="Retrieval-augmented query system"><i class="fa-solid fa-file-magnifying-glass"></i></div>
+<div class="mini-card anim-fade-up" style="position:relative">
+<div class="mini-card-img ph-img" role="img" aria-label="Retrieval-augmented query system"><i class="fa-solid fa-magnifying-glass"></i></div>
 <div class="mini-card-body">
 <div class="mini-card-num">Side Project · AI</div>
 <div class="mini-card-title">Industrial RAG Query System</div>
 <p style="font-size:12px;color:#888;line-height:1.65;margin: 8px 0 8px;">Question answering over technical PDFs using Sentence-Transformers, FAISS and a local Qwen2.5-1.5B model.</p>
-<div class="mini-card-tools">Python · PyTorch · FAISS · Streamlit</div>
+<div class="tool-chips"><span>Python</span><span>PyTorch</span><span>FAISS</span><span>Streamlit</span></div>
 </div>
 </div>
 </div>
@@ -1112,38 +1096,56 @@ body.dark .cert-text{color:#aaa;}
 </div>
 </div>
 </section>
+<section class="section" id="playground">
+<div class="sec-inner anim-trigger anim-fade-up">
+<div class="sec-eyebrow">Try It</div>
+<h2 class="sec-title">Move the Arm</h2>
+<p class="sec-sub">A two-link arm solving inverse kinematics in your browser. Move or tap inside the frame and it follows.</p>
+<div class="arm-lab">
+<canvas id="arm-canvas" role="img" aria-label="Animated two-link robot arm that follows the pointer"></canvas>
+<div class="arm-panel">
+<div class="arm-read">Shoulder θ₁ <b id="arm-t1">–</b></div>
+<div class="arm-read">Elbow θ₂ <b id="arm-t2">–</b></div>
+<div class="arm-read">Tip x, y <b id="arm-xy">–</b></div>
+<button type="button" class="btn-warm" id="arm-square">Trace a square</button>
+<button type="button" class="btn-ghost" id="arm-flip">Flip elbow</button>
+<a class="card-link" href="2-dof_robotic_manipulator.html">The 2-DOF project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+</div>
+</div>
+</div>
+</section>
 <section class="section section-alt" id="coursework">
 <div class="sec-inner anim-trigger anim-fade-up">
 <div class="sec-eyebrow">Academic Foundation</div>
 <h2 class="sec-title">Relevant Coursework</h2>
 <p class="sec-sub">Core and elective courses that shape my technical foundation. (Click for details)</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap: 16px;">
+<div class="course-grid">
 <div class="interactive-course" role="button" tabindex="0" onclick="openModal('cw_robotics')">
-<span style="font-size:24px;">🤖</span>
+<i class="fa-solid fa-robot" aria-hidden="true"></i>
 <div><div class="course-title">Robotics</div><div class="course-type">Core</div></div>
 </div>
 <div class="interactive-course" role="button" tabindex="0" onclick="openModal('cw_syscontrol')">
-<span style="font-size:24px;">⚙️</span>
+<i class="fa-solid fa-sliders" aria-hidden="true"></i>
 <div><div class="course-title">System and Control</div><div class="course-type">Core</div></div>
 </div>
 <div class="interactive-course" role="button" tabindex="0" onclick="openModal('cw_tom')">
-<span style="font-size:24px;">🔩</span>
+<i class="fa-solid fa-gears" aria-hidden="true"></i>
 <div><div class="course-title">Theory of Machines</div><div class="course-type">Core</div></div>
 </div>
 <div class="interactive-course" role="button" tabindex="0" onclick="openModal('cw_fluids')">
-<span style="font-size:24px;">💧</span>
+<i class="fa-solid fa-water" aria-hidden="true"></i>
 <div><div class="course-title">Fluid Dynamics</div><div class="course-type">Core</div></div>
 </div>
 <div class="interactive-course" role="button" tabindex="0" onclick="openModal('cw_heat')">
-<span style="font-size:24px;">🌡️</span>
+<i class="fa-solid fa-temperature-half" aria-hidden="true"></i>
 <div><div class="course-title">Heat Transfer &amp; Thermo</div><div class="course-type">Core</div></div>
 </div>
 <div class="interactive-course" role="button" tabindex="0" onclick="openModal('cw_programming')">
-<span style="font-size:24px;">💻</span>
+<i class="fa-solid fa-code" aria-hidden="true"></i>
 <div><div class="course-title">Programming &amp; Data Str.</div><div class="course-type">Core</div></div>
 </div>
 <div class="interactive-course" role="button" tabindex="0" onclick="openModal('cw_math')">
-<span style="font-size:24px;">📈</span>
+<i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>
 <div><div class="course-title">Linear Alg &amp; Numerical</div><div class="course-type">Core</div></div>
 </div>
 </div>
@@ -1161,30 +1163,38 @@ body.dark .cert-text{color:#aaa;}
 <div class="tl">
 <div class="tl-dot"></div>
 <div class="tl-date">2026 – Present</div>
+<div class="tl-card">
 <div class="tl-role">Student Internship Coordinator</div>
 <div class="tl-org">Career Development Cell · IIT Bhubaneswar</div>
 <p class="tl-desc">Coordinating internship outreach and the student–industry interface for the institute's Career Development Cell.</p>
 </div>
+</div>
 <div class="tl">
 <div class="tl-dot empty"></div>
 <div class="tl-date">2025 – 26 · Completed</div>
+<div class="tl-card">
 <div class="tl-role">Governor, Aaroh — Music Society</div>
 <div class="tl-org">IIT Bhubaneswar · Student Leadership</div>
 <p class="tl-desc">Managed annual budget planning, event scheduling, and repertoire selection for the institute's music society. Led the band team to 1st prize in the Inter-IIT 8.0 Band Competition.</p>
 </div>
+</div>
 <div class="tl">
 <div class="tl-dot empty"></div>
 <div class="tl-date">June 2024 – October 2024</div>
+<div class="tl-card">
 <div class="tl-role">Subject Expert (Physics)</div>
 <div class="tl-org">Booksolver</div>
 <p class="tl-desc">Produced video solutions for advanced-level Physics problems, emphasising conceptual clarity and exam strategy. <a class="tl-link" href="https://www.youtube.com/playlist?list=PLioTSJheQgGiX10VHZz487jypl0BGnESb" target="_blank" rel="noopener">Watch the playlist</a></p>
 </div>
+</div>
 <div class="tl">
 <div class="tl-dot empty"></div>
 <div class="tl-date">2023 – 24</div>
+<div class="tl-card">
 <div class="tl-role">Associate, Sponsorship Team</div>
 <div class="tl-org">Wissenaire (Now merged to Pravah) · IIT Bhubaneswar</div>
 <p class="tl-desc">Contributed to the organisation and execution of the annual technical festival, managing event logistics, sponsorships, and cross-team communications.</p>
+</div>
 </div>
 </div>
 </div>
@@ -1197,6 +1207,13 @@ body.dark .cert-text{color:#aaa;}
 <p class="sec-sub">Open to research collaborations, internship opportunities, and academic correspondence.</p>
 </div>
 <div class="contact-grid anim-trigger anim-auto-stagger">
+<div class="anim-fade-up">
+<div class="social-row">
+<a class="soc" href="https://github.com/Rudra-CDRI" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub <i class="fa-solid fa-arrow-up-right-from-square go" aria-hidden="true"></i></a>
+<a class="soc" href="https://www.linkedin.com/in/rudra-choudhari-030297317" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn <i class="fa-solid fa-arrow-up-right-from-square go" aria-hidden="true"></i></a>
+<a class="soc" href="mailto:rudra.learn@gmail.com"><i class="fa-solid fa-envelope"></i> Email <i class="fa-solid fa-arrow-up-right-from-square go" aria-hidden="true"></i></a>
+</div>
+</div>
 <div class="anim-fade-up">
 <form id="contactForm" onsubmit="handleContactSubmit(event)">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap: 16px;">
@@ -1215,18 +1232,15 @@ body.dark .cert-text{color:#aaa;}
 <textarea id="cf-message" name="message" placeholder="Write your message here..." required=""></textarea>
 <button class="btn-warm" id="submitBtn" type="submit">Send Message</button>
 </form>
-<div class="social-row">
-<a class="soc" href="https://github.com/Rudra-CDRI" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
-<a class="soc" href="https://www.linkedin.com/in/rudra-choudhari-030297317" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-<a class="soc" href="mailto:rudra.learn@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
-</div>
 </div>
 </div>
 </div>
 </section>
 <footer>
-<p><strong>Rudrapriya Rajesh Choudhari</strong> · IIT Bhubaneswar · School of Mechanical Sciences</p>
-<p style="margin-top: 8px;">© 2026 Rudrapriya Rajesh Choudhari</p>
+<div class="foot">
+<p><strong>Rudrapriya Rajesh Choudhari</strong><br/>IIT Bhubaneswar · School of Mechanical Sciences<br/>© 2026</p>
+<a class="to-top" href="#hero">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+</div>
 </footer>
 <div class="modal-overlay" id="projectModal" onclick="closeModalOnOutsideClick(event)">
 <div class="modal-content">
@@ -1827,46 +1841,7 @@ document.addEventListener('keydown', e => {
   }
 });
 </script>
-<script>
-  // Auto-scroll Mini Projects slider
-  const slider = document.querySelector('.mini-grid');
-  let autoScrollInterval;
-  
-  function startAutoScroll() {
-    if (!slider) return;
-    autoScrollInterval = setInterval(() => {
-      if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 10) {
-        slider.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        const cw = slider.querySelector('.mini-card').offsetWidth + 24;
-        slider.scrollBy({ left: cw, behavior: 'smooth' });
-      }
-    }, 4000);
-  }
-  
-  function stopAutoScroll() {
-    clearInterval(autoScrollInterval);
-  }
-  
-  if (slider) {
-    startAutoScroll();
-    slider.addEventListener('mouseenter', stopAutoScroll);
-    slider.addEventListener('mouseleave', startAutoScroll);
-    slider.addEventListener('touchstart', stopAutoScroll, { passive: true });
-    slider.addEventListener('touchend', startAutoScroll, { passive: true });
-
-    slider.addEventListener('wheel', (e) => {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        const isAtStart = slider.scrollLeft === 0;
-        const isAtEnd = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 1;
-        
-        if ((e.deltaY < 0 && !isAtStart) || (e.deltaY > 0 && !isAtEnd)) {
-          e.preventDefault();
-          slider.scrollLeft += e.deltaY;
-        }
-      }
-    }, { passive: false });
-  }
-</script>
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/arm.js"></script>
 </body>
 </html>

@@ -1,0 +1,22 @@
+/* Project page polish */
+body .proj-header-wrap { padding-top: 130px; }
+body .proj-eyebrow { display: inline-flex; align-items: center; gap: 12px; }
+body .proj-eyebrow::before, body .proj-eyebrow::after { content: ''; width: 34px; height: 2px; background: #c97d4e; }
+body .content-box { border-radius: 0; border-top: 2px solid #c97d4e; }
+body .content-box:hover { transform: none; box-shadow: none; }
+body .hero-visual, body .visual-card, body .metric, body .side-card { border-radius: 0; }
+body .skill-pill { border-radius: 0; font-family: ui-monospace, Consolas, monospace; font-weight: 500; }
+body .btn-warm, body .btn-ghost { border-radius: 0; text-transform: uppercase; letter-spacing: .1em; font-size: 12px; }
+
+/* previous / next project */
+body nav.pager { position: static; height: auto; background: none; backdrop-filter: none; border: none; max-width: 1180px; margin: 0 auto; padding: 0 48px 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+body nav.pager a { display: block; padding: 22px 26px; border: 1px solid rgba(201,125,78,.35); text-decoration: none; transition: border-color .2s, background .2s; }
+body nav.pager a:last-child { text-align: right; }
+body nav.pager a:hover { border-color: #c97d4e; background: rgba(201,125,78,.08); }
+body nav.pager span { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #c97d4e; font-weight: 700; margin-bottom: 8px; }
+body nav.pager strong { font-size: 16px; color: #1c1c1e; }
+body.dark nav.pager strong { color: #eaeaf0; }
+
+@media (max-width: 600px) {
+  body nav.pager { grid-template-columns: 1fr; padding: 0 20px 48px; }
+}

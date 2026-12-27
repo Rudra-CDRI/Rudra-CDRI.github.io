@@ -200,6 +200,8 @@ footer{
 
 </style>
 <link rel="stylesheet" href="assets/css/site.css"/>
+<link rel="stylesheet" href="assets/css/pages.css"/>
+<link rel="stylesheet" href="assets/css/motion.css"/>
 </head>
 <body class="dark">
 <script src="assets/js/site.js"></script> <!-- Default to dark mode matching user preference -->
@@ -213,11 +215,11 @@ footer{
   </div>
   <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
   <div class="nav-links" id="navLinks">
-    <a href="index.html">Home</a>
-    <a href="index.html#projects">Projects</a>
-    <a href="index.html#contact">Contact</a>
-    <button aria-label="Switch light or dark theme" class="theme-btn" id="theme-btn" onclick="toggleDark()">☀️ Light</button>
-  </div>
+<a href="index.html">Home</a>
+<a href="index.html#projects">Projects</a>
+<a href="index.html#contact">Contact</a>
+<button aria-label="Switch light or dark theme" id="theme-btn" class="theme-btn" type="button" onclick="toggleDark(event)"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+</div>
 </nav>
 
 
@@ -329,5 +331,6 @@ footer{
   <p><strong>Rudrapriya Rajesh Choudhari</strong> · IIT Bhubaneswar · Mechanical Engineering</p>
 </footer>
 
+<script src="assets/js/motion.js"></script>
 </body>
 </html>

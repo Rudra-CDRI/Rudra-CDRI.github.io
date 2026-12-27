@@ -8,11 +8,7 @@
   function paintButton() {
     const btn = document.getElementById('theme-btn');
     if (!btn) return;
-    if (btn.classList.contains('theme-btn-polished')) {
-      btn.innerHTML = '<i class="fa-solid fa-' + (isDark() ? 'sun' : 'moon') + '" aria-hidden="true"></i>';
-    } else {
-      btn.textContent = isDark() ? '\u2600\ufe0f Light' : '\ud83c\udf19 Dark';
-    }
+    btn.innerHTML = '<i class="fa-solid fa-' + (isDark() ? 'sun' : 'moon') + '" aria-hidden="true"></i>';
   }
 
   function applySaved() {
@@ -32,16 +28,20 @@
       try { localStorage.setItem(KEY, isDark() ? 'dark' : 'light'); } catch (err) {}
       paintButton();
     };
-    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    if (!document.startViewTransition) return flip();
 
     const x = e && e.clientX ? e.clientX : innerWidth - 40;
     const y = e && e.clientY ? e.clientY : 40;
     const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    document.startViewTransition(flip).ready.then(() => {
+    const root = document.documentElement;
+    root.classList.add('theming');
+    const transition = document.startViewTransition(flip);
+    transition.finished.finally(() => root.classList.remove('theming'));
+    transition.ready.then(() => {   // skipped transitions (double click) are fine
       document.documentElement.animate(
         { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] },
-        { duration: 500, easing: 'ease-out', pseudoElement: '::view-transition-new(root)' });
-    });
+        { duration: 650, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' });
+    }).catch(() => {});
   };
 
   window.toggleMenu = function () {
@@ -49,6 +49,13 @@
     const btn = document.querySelector('.menu-toggle');
     if (btn) btn.setAttribute('aria-expanded', String(open));
   };
+
+  // a tap outside, or Escape, closes the phone menu
+  const closeMenu = () => {
+    if (document.querySelector('#navLinks.active')) window.toggleMenu();
+  };
+  document.addEventListener('click', e => { if (!e.target.closest('nav')) closeMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
   // Enter / Space on custom "buttons" such as the coursework cards
   document.addEventListener('keydown', e => {
@@ -107,3 +114,56 @@
     draw();
   });
 })();
+
+/* Scroll progress, current-section highlight, and previous / next project links */
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.querySelector('nav');
+  if (!nav) return;
+  const home = document.body.classList.contains('home');
+
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  nav.appendChild(bar);
+
+  const links = home ? [...nav.querySelectorAll('.nav-links a[href^="#"]')] : [];
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+    nav.classList.toggle('is-scrolled', scrollY > 12);
+    let current = null;
+    links.forEach(a => {
+      const section = document.querySelector(a.getAttribute('href'));
+      if (section && section.getBoundingClientRect().top < innerHeight * 0.4) current = a;
+    });
+    links.forEach(a => a.classList.toggle('is-current', a === current));
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  if (home) return;
+  const order = [
+    ['gesture_teleoperation', 'Gesture-Controlled Robotic Arm'],
+    ['ionic_wind', 'EHD Flow Control Device'],
+    ['piston_cfd_analysis', 'CFD Analysis of Engine Pistons'],
+    ['2-dof_robotic_manipulator', '2-DOF Robotic Manipulator'],
+    ['krishi_drone', 'Krishi Drone UAV'],
+    ['iot_weather_station', 'IoT Weather Station'],
+    ['cad_portfolio', 'CAD Modelling Portfolio'],
+    ['industrial_gripper', '2-Finger Industrial Gripper']
+  ];
+  const here = order.findIndex(p => location.pathname.replace(/\.html$/, '').endsWith(p[0]));
+  if (here < 0) return;
+  const pager = document.createElement('nav');
+  pager.className = 'pager';
+  pager.setAttribute('aria-label', 'More projects');
+  [[-1, 'Previous project'], [1, 'Next project']].forEach(([step, label]) => {
+    const [file, title] = order[(here + step + order.length) % order.length];
+    const a = document.createElement('a');
+    a.href = file + '.html';
+    a.innerHTML = '<span>' + label + '</span><strong>' + title + '</strong>';
+    pager.appendChild(a);
+  });
+  document.body.insertBefore(pager, document.querySelector('footer'));
+});
