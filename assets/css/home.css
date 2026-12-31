@@ -109,16 +109,28 @@ body.home .skill-card-title { font-size: 17px; color: var(--ink); }
 body.home .skill-card:has(.skill-pill) .skill-card-title { margin-bottom: 18px; }
 body.home .skill-pill { margin: 0 4px 8px 0; padding: 7px 11px; border-radius: 0; background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line); transition: border-color .2s, color .2s; }
 body.home .skill-pill:hover { border-color: var(--copper); color: var(--copper); }
-body.home .cert-head { margin: 48px 0 18px; color: var(--ink); }
-body.home .cert-head + .skills-grid { grid-template-columns: 1fr 1fr; }
+body.home .cert-head { color: var(--ink); }
 body.home .cert-text { font-size: 14px; color: var(--ink-2); }
 
-/* ---------- coursework ---------- */
-body.home .course-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-body.home .interactive-course { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 20px; }
-body.home .interactive-course:hover { transform: none; translate: 0 -3px; border-color: var(--copper); box-shadow: none; }
-body.home .interactive-course > i:first-child { width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--copper); background: var(--copper-soft); font-size: 17px; }
-body.home .interactive-course .course-title { color: var(--ink); font-size: 14px; }
+/* ---------- coursework and training, inside the skills section ---------- */
+body.home #skills .skill-card { padding: 22px; }
+body.home #skills .skill-card-icon { float: left; width: 34px; height: 34px; font-size: 14px; margin: 0 12px 16px 0; }
+body.home #skills .skill-card-title { line-height: 34px; margin-bottom: 16px; }
+body.home #skills .skill-card-title + .skill-pill { clear: left; }
+body.home #skills .skill-pill { padding: 5px 9px; font-size: 12px; margin: 0 2px 6px 0; }
+body.home .study-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; margin-top: 40px; }
+body.home .study-row .cert-head { margin: 0 0 16px; }
+body.home .cert-head small { margin-left: 8px; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+body.home .course-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+body.home .interactive-course { display: inline-flex; align-items: center; gap: 9px; background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 10px 14px; min-height: 44px; }
+body.home .interactive-course:hover { transform: none; translate: 0 -2px; border-color: var(--copper); box-shadow: none; }
+body.home .interactive-course > i:first-child { color: var(--copper); font-size: 14px; }
+body.home .interactive-course .course-title { color: var(--ink); font-size: 13px; }
+body.home .interactive-course .course-type, body.home .interactive-course > i:not(:first-child) { display: none; }
+body.home .cert-item { border-left: 2px solid var(--copper); padding-left: 16px; }
+body.home .cert-item + .cert-item { margin-top: 18px; }
+body.home .cert-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+@media (max-width: 800px) { body.home .study-row { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 body.home .modal-content { border-radius: 0; border-top: 2px solid var(--copper); }
 
 /* ---------- experience ---------- */
@@ -162,7 +174,7 @@ body.home .to-top:hover { background: var(--copper-soft); }
   body.home .projects-stack { grid-template-columns: repeat(2, 1fr) !important; }
   body.home .projects-stack > .main-proj-wrapper { grid-column: span 1; }
   body.home .projects-stack > #pp0 { grid-column: span 2; }
-  body.home .mini-grid, body.home .course-grid { grid-template-columns: 1fr 1fr; }
+  body.home .mini-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 900px) {
   body.home nav.is-scrolled { background: var(--nav-bg, rgba(250,250,248,.95)); }
@@ -187,7 +199,6 @@ body.home .to-top:hover { background: var(--copper-soft); }
   body.home .proj-body { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   body.home .contact-grid { gap: 20px; }
   body.home .soc { padding: 14px 16px; }
-  body.home .cert-head + .skills-grid { grid-template-columns: 1fr; }
   body.home #contactForm { padding: 20px; }
   body.home #contactForm > div:first-child { grid-template-columns: 1fr !important; gap: 0 !important; }
 }

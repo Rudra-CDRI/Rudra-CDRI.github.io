@@ -97,12 +97,8 @@ body.home .projects-stack.is-rail > .main-proj-wrapper.is-off { opacity: .4; }
 }
 /* narrow phones: let grid columns shrink instead of pushing the page wider */
 @media (max-width: 700px) {
-  body.home .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  body.home .interactive-course { min-width: 0; padding: 12px 10px; }
-  body.home .interactive-course .course-title { overflow-wrap: anywhere; }
 }
 @media (max-width: 420px) {
-  body.home .interactive-course > i:first-child { width: 32px; height: 32px; font-size: 14px; }
 }
 
 /* ---------- mini projects as a swipeable row ---------- */

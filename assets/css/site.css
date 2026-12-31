@@ -31,9 +31,6 @@ mjx-container[display="true"] { display: block; }
   body.home .proj-content { padding: 16px; }
   body.home .proj-body { margin-bottom: 8px; }
   body.home .skill-card { padding: 18px; }
-  body.home #coursework .sec-inner > div:last-child { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
-  body.home .interactive-course { padding: 12px; gap: 10px; }
-  body.home .interactive-course .course-title { font-size: 13px; }
 }
 
 /* thin reading-progress line under the navigation bar */

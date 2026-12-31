@@ -686,7 +686,6 @@ body.dark .cert-text{color:#aaa;}
 <a href="#about" onclick="toggleMenu()">About</a>
 <a href="#projects" onclick="toggleMenu()">Projects</a>
 <a href="#skills" onclick="toggleMenu()">Skills</a>
-<a href="#coursework" onclick="toggleMenu()">Coursework</a>
 <a href="#experience" onclick="toggleMenu()">Experience</a>
 <a href="#contact" onclick="toggleMenu()">Contact</a>
 <button aria-label="Switch light or dark theme" class="theme-btn-polished" id="theme-btn" onclick="toggleDark(event)"><i class="fa-solid fa-sun"></i></button>
@@ -1037,8 +1036,8 @@ body.dark .cert-text{color:#aaa;}
 <section class="section" id="skills">
 <div class="sec-inner anim-trigger anim-fade-up">
 <div class="sec-eyebrow">Technical Competencies</div>
-<h2 class="sec-title">Skills</h2>
-<p class="sec-sub">Tools and methods I work with regularly.</p>
+<h2 class="sec-title">Skills &amp; Coursework</h2>
+<p class="sec-sub">Tools I work with, and the courses behind them.</p>
 <div class="skills-grid anim-trigger anim-auto-stagger">
 <div class="skill-card anim-fade-up">
 <div class="skill-card-icon"><i class="fa-solid fa-cube"></i></div>
@@ -1083,42 +1082,9 @@ body.dark .cert-text{color:#aaa;}
 <span class="skill-pill">Linux</span>
 </div>
 </div>
-<h3 class="cert-head">Certifications &amp; Training</h3>
-<div class="skills-grid">
-<div class="skill-card">
-<div class="skill-card-title">ROBOAI Industrial Training Program</div>
-<p class="cert-text">My Equation · 2026. A 45-day programme in robot mathematics, mechanical CAD, electronics and IoT, machine learning, ROS 2, Gazebo and OpenCV.</p>
-</div>
-<div class="skill-card">
-<div class="skill-card-title">Web Development Training Program</div>
-<p class="cert-text">TeachNook, in association with IIT Roorkee. HTML, CSS and JavaScript.</p>
-</div>
-</div>
-</div>
-</section>
-<section class="section" id="playground">
-<div class="sec-inner anim-trigger anim-fade-up">
-<div class="sec-eyebrow">Try It</div>
-<h2 class="sec-title">Move the Arm</h2>
-<p class="sec-sub">A two-link arm solving inverse kinematics in your browser. Move or tap inside the frame and it follows.</p>
-<div class="arm-lab">
-<canvas id="arm-canvas" role="img" aria-label="Animated two-link robot arm that follows the pointer"></canvas>
-<div class="arm-panel">
-<div class="arm-read">Shoulder θ₁ <b id="arm-t1">–</b></div>
-<div class="arm-read">Elbow θ₂ <b id="arm-t2">–</b></div>
-<div class="arm-read">Tip x, y <b id="arm-xy">–</b></div>
-<button type="button" class="btn-warm" id="arm-square">Trace a square</button>
-<button type="button" class="btn-ghost" id="arm-flip">Flip elbow</button>
-<a class="card-link" href="2-dof_robotic_manipulator.html">The 2-DOF project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-</div>
-</div>
-</div>
-</section>
-<section class="section section-alt" id="coursework">
-<div class="sec-inner anim-trigger anim-fade-up">
-<div class="sec-eyebrow">Academic Foundation</div>
-<h2 class="sec-title">Relevant Coursework</h2>
-<p class="sec-sub">Core and elective courses that shape my technical foundation. (Click for details)</p>
+<div class="study-row">
+<div id="coursework">
+<h3 class="cert-head">Coursework <small>select one for details</small></h3>
 <div class="course-grid">
 <div class="interactive-course" role="button" tabindex="0" onclick="openModal('cw_robotics')">
 <i class="fa-solid fa-robot" aria-hidden="true"></i>
@@ -1147,6 +1113,37 @@ body.dark .cert-text{color:#aaa;}
 <div class="interactive-course" role="button" tabindex="0" onclick="openModal('cw_math')">
 <i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>
 <div><div class="course-title">Linear Alg &amp; Numerical</div><div class="course-type">Core</div></div>
+</div>
+</div>
+</div>
+<div>
+<h3 class="cert-head">Certifications &amp; Training</h3>
+<div class="cert-item">
+<div class="cert-title">ROBOAI Industrial Training Program</div>
+<p class="cert-text">My Equation · 2026. A 45-day programme in robot mathematics, mechanical CAD, electronics and IoT, machine learning, ROS 2, Gazebo and OpenCV.</p>
+</div>
+<div class="cert-item">
+<div class="cert-title">Web Development Training Program</div>
+<p class="cert-text">TeachNook, in association with IIT Roorkee. HTML, CSS and JavaScript.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="playground">
+<div class="sec-inner anim-trigger anim-fade-up">
+<div class="sec-eyebrow">Try It</div>
+<h2 class="sec-title">Move the Arm</h2>
+<p class="sec-sub">A two-link arm solving inverse kinematics in your browser. Move or tap inside the frame and it follows.</p>
+<div class="arm-lab">
+<canvas id="arm-canvas" role="img" aria-label="Animated two-link robot arm that follows the pointer"></canvas>
+<div class="arm-panel">
+<div class="arm-read">Shoulder θ₁ <b id="arm-t1">–</b></div>
+<div class="arm-read">Elbow θ₂ <b id="arm-t2">–</b></div>
+<div class="arm-read">Tip x, y <b id="arm-xy">–</b></div>
+<button type="button" class="btn-warm" id="arm-square">Trace a square</button>
+<button type="button" class="btn-ghost" id="arm-flip">Flip elbow</button>
+<a class="card-link" href="2-dof_robotic_manipulator.html">The 2-DOF project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
 </div>
 </div>
 </div>
